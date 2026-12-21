@@ -1,0 +1,34 @@
+{#
+/**
+ * @file
+ * Listing hero: blue banner with breadcrumb, title and summary.
+ */
+#}
+
+{% set chevron %}
+  <span class="icon material-symbols material-symbols--outlined" aria-hidden="true">chevron_right</span>
+{% endset %}
+<section class="listing-hero"{% if id %} id="{{ id }}"{% endif %} aria-labelledby="page-title">
+  {% if image %}
+    <img class="listing-artwork" src="{{ image }}"{% if image_width %} width="{{ image_width }}"{% endif %}{% if image_height %} height="{{ image_height }}"{% endif %} alt="" fetchpriority="high">
+  {% endif %}
+  <div class="wrap">
+    <nav class="listing-breadcrumb flex align-items-center gap-2" aria-label="{{ 'Breadcrumb'|t }}">
+      <span class="listing-crumbs align-items-center flex-wrap gap-2{{ back ? ' listing-crumbs--has-back' }}">
+        {% for crumb in crumbs %}
+          <a href="{{ crumb.url }}">{{ crumb.title }}</a>{{ chevron }}
+        {% endfor %}
+        <span aria-current="page">{{ title }}</span>
+      </span>
+      {% if back %}
+        <a class="listing-back" href="{{ back.url }}"><span class="icon material-symbols material-symbols--outlined" aria-hidden="true">arrow_back</span>{{ back.title }}</a>
+      {% endif %}
+    </nav>
+    <div class="listing-hero-body">
+      <h1 class="text-bold" id="page-title">{{ title }}</h1>
+      {% if summary %}
+        <p>{{ summary }}</p>
+      {% endif %}
+    </div>
+  </div>
+</section>

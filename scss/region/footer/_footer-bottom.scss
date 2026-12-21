@@ -1,0 +1,17 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+.footer-bottom {
+  border-block-start: var(--general-border-width-default) solid
+    var(--tedi-alpha-white-30);
+  margin-block-start: var(--tedi-dimensions-13);
+  gap: var(--tedi-dimensions-05) var(--space-grid);
+  padding-block-start: var(--tedi-dimensions-13);
+
+  @include bp.media-breakpoint-up(sm) {
+    margin-block-start: var(--tedi-dimensions-14);
+  }
+
+  .tedi-text--small {
+    color: var(--general-border-secondary);
+  }
+}

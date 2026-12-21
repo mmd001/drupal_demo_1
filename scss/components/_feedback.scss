@@ -1,0 +1,16 @@
+.feedback {
+  margin-block-start: var(--tedi-dimensions-05);
+
+  &:empty {
+    margin-block-start: 0;
+  }
+}
+
+.feedback--error {
+  color: var(--general-icon-danger);
+  font-weight: var(--body-bold-weight);
+}
+
+.feedback--status {
+  color: var(--general-icon-success);
+}

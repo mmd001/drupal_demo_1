@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * Page layout.
+ */
+#}
+<a class="skip-link button button--primary" href="#main">{{ 'Skip to main content'|t }}</a>
+
+{% include '@demo_theme/layout/include/header.html.twig' %}
+
+<main id="main" class="{{ [is_front ? 'homepage' : '', service_listing ? 'service-listing' : '', service_detail ? 'service-detail' : '']|join(' ')|trim }}" tabindex="-1">
+  {% if page.breadcrumb and not service_listing and not service_detail %}
+    <div class="wrap">{{ page.breadcrumb }}</div>
+  {% endif %}
+  {% if page.hero %}{{ page.hero }}{% endif %}
+  {% if page.highlighted %}
+    <div class="wrap">{{ page.highlighted }}</div>
+  {% endif %}
+  {% if user_page %}
+    <div class="wrap section">{{ page.content }}</div>
+  {% else %}
+    {{ page.content }}
+  {% endif %}
+  {% if page.home_sections %}{{ page.home_sections }}{% endif %}
+</main>
+
+{% include '@demo_theme/layout/include/footer.html.twig' %}
+{% if is_front %}{{ attach_library('demo_theme/page-homepage') }}{% endif %}

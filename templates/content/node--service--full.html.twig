@@ -1,0 +1,73 @@
+{#
+/**
+ * @file
+ * Full view of a service.
+ */
+#}
+{{ attach_library('demo_theme/node-service-full') }}
+{{ include('demo_theme:listing-hero', {
+  id: 'overview',
+  title: node.label,
+  summary: node.field_service_summary.value,
+  image: service_hero_image,
+  crumbs: [
+    { title: 'Home'|t, url: path('<front>') },
+    { title: 'Services'|t, url: path('view.services.page_1') },
+  ],
+  back: { title: 'Services'|t, url: path('view.services.page_1') },
+}, with_context = false) }}
+
+{% if service_tabs %}
+  <div class="detail-tabs">
+    <ul class="wrap flex" role="list" data-scroll-fade aria-label="{{ label }}">
+      {% for tab in service_tabs %}
+        <li class="flex align-items-center"{% if loop.first %} aria-current="page"{% endif %}>{{ tab.label }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+<article{{ attributes.addClass('wrap', 'detail-article') }} id="consultation" tabindex="-1" aria-labelledby="intro-heading">
+  {% if service_funding_figure %}
+    <figure class="detail-funding gap-3 tedi-text--secondary text-italic">
+      <img src="{{ service_funding_figure }}" alt="" loading="lazy" decoding="async">
+      {% if node.field_service_funding_caption.value %}
+        <figcaption>{{ node.field_service_funding_caption.value }}</figcaption>
+      {% endif %}
+    </figure>
+  {% endif %}
+
+  <div class="detail-intro gap-3">
+    <h2 id="intro-heading">{{ service_intro_heading ?: label }}</h2>
+    {{ content.body }}
+    {% if service_events %}
+      <a class="button button--primary button--pill" href="#events">{{ 'Upcoming Events'|t }}<span class="icon material-symbols material-symbols--outlined" aria-hidden="true">arrow_forward</span></a>
+    {% endif %}
+  </div>
+
+  {% for section in service_sections %}
+    <section class="detail-topic gap-3" id="{{ section.id }}" tabindex="-1" aria-labelledby="{{ section.id }}-heading">
+      {% if section.heading %}
+        <h3 class="text-uppercase tedi-text--brand" id="{{ section.id }}-heading">{{ section.heading }}</h3>
+      {% endif %}
+      {{ section.body }}
+    </section>
+  {% endfor %}
+
+  {% if node.field_service_funding_note.value %}
+    <p class="detail-funding-note tedi-text--secondary">{{ node.field_service_funding_note.value }}</p>
+  {% endif %}
+</article>
+
+{% if service_events %}
+  {{ attach_library('demo_theme/component-events') }}
+  <section class="section events" id="events" tabindex="-1" aria-labelledby="events-heading">
+    <div class="wrap">
+      <div class="section-heading flex flex-wrap justify-content-between align-items-center">
+        <h2 class="text-bold" id="events-heading">{{ 'Upcoming events'|t }}</h2>
+        <a class="text-link" role="link" aria-disabled="true">{{ 'View all events'|t }}<span class="icon material-symbols material-symbols--outlined" aria-hidden="true">arrow_forward</span></a>
+      </div>
+      {{ service_events }}
+    </div>
+  </section>
+{% endif %}

@@ -1,0 +1,31 @@
+{#
+/**
+ * @file
+ * Main navigation. Items with children are <details> dropdowns.
+ */
+#}
+{% import _self as nav %}
+
+{{ nav.menu(items, attributes, 0) }}
+
+{% macro menu(items, attributes, menu_level) %}
+  {% import _self as nav %}
+  {% if menu_level == 0 %}
+    <ul{{ attributes.addClass('nav-list', 'flex-wrap') }}>
+  {% else %}
+    <ul>
+  {% endif %}
+    {% for item in items %}
+      <li>
+        {% if item.below %}
+          <details class="nav-group">
+            <summary class="flex align-items-center tedi-text--white"><span class="nav-group-label" data-text="{{ item.title }}">{{ item.title }}</span><span class="icon material-symbols material-symbols--outlined" aria-hidden="true">expand_more</span></summary>
+            <div class="submenu">{{ nav.menu(item.below, attributes, menu_level + 1) }}</div>
+          </details>
+        {% else %}
+          {{ link(item.title, item.url, item.attributes.addClass(menu_level == 0 ? ['header-contact', 'flex', 'align-items-center'] : ['flex', 'align-items-center'])) }}
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endmacro %}

@@ -1,0 +1,24 @@
+{#
+/**
+ * @file
+ * Social links in the footer (footer-follow menu).
+ *
+ * Facebook and YouTube get a logo (CSS mask, so hover can recolor it),
+ * the link title becomes the label.
+ * Anything else is shown as normal text. icon_url is set in
+ * demo_theme_preprocess_menu__footer_follow().
+ */
+#}
+<div class="footer-social">
+  <ul{{ attributes.addClass('flex', 'gap-4') }}>
+    {% for item in items %}
+      <li>
+        {% if item.icon_url %}
+          <a{{ item.attributes.addClass('social-link', 'social-link--' ~ item.icon_name).setAttribute('href', item.url.toString()).setAttribute('aria-label', item.title) }}><span class="social-icon" style="--icon: url('{{ item.icon_url }}')" aria-hidden="true"></span></a>
+        {% else %}
+          {{ link(item.title, item.url, item.attributes) }}
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</div>

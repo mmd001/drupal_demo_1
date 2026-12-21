@@ -1,0 +1,31 @@
+{#
+/**
+ * @file
+ * CTA paragraph (consultation booking).
+ */
+#}
+{{ attach_library('demo_theme/paragraph-cta') }}
+<section class="section section--soft consultation" id="consultation" tabindex="-1" aria-labelledby="consult-heading">
+  <div class="wrap consultation-layout">
+    <img class="consultation-photo" src="{{ consultation_photo }}" width="1448" height="1086" alt="{{ 'An adviser meeting with a visitor'|t }}" loading="lazy" decoding="async">
+    <div class="consultation-panel tedi-text--white">
+      {% if paragraph.field_paragraph_heading.value %}
+        <h2 class="text-bold" id="consult-heading">{{ paragraph.field_paragraph_heading.value }}</h2>
+      {% endif %}
+      {% if paragraph.field_paragraph_body.value %}
+        <p>{{ paragraph.field_paragraph_body.value|striptags }}</p>
+      {% endif %}
+      <div class="actions flex align-items-start gap-3">
+        <details class="consultation-booking">
+          <summary class="button button--primary button--pill flex">{{ paragraph.field_paragraph_link.title ?: 'Get a Consultation'|t }}</summary>
+          <p>{{ 'Call or email to book a consultation.'|t }}</p>
+          <address class="gap-1">
+            <a href="tel:+15550101">+1 555 0101</a>
+            <a href="mailto:booking@example.com">booking@example.com</a>
+          </address>
+        </details>
+        <a class="text-link" href="#contact">{{ 'Contacts'|t }}<span class="icon material-symbols material-symbols--outlined" aria-hidden="true">arrow_forward</span></a>
+      </div>
+    </div>
+  </div>
+</section>

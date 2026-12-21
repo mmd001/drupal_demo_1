@@ -1,0 +1,51 @@
+body {
+  margin: 0;
+  color: var(--general-text-primary);
+  background: var(--general-surface-primary);
+  /* stylelint-disable scss/operator-no-unspaced -- font shorthand size/line-height, not division */
+  font:
+    var(--body-regular-size)/var(--body-regular-line-height) Roboto,
+    Arial,
+    sans-serif;
+  /* stylelint-enable scss/operator-no-unspaced */
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: var(--heading-h1-size);
+  line-height: var(--heading-h1-line-height);
+  font-weight: var(--heading-h1-weight);
+}
+
+h2 {
+  font-size: var(--heading-h2-size);
+  line-height: var(--heading-h2-line-height);
+  font-weight: var(--heading-h2-weight);
+}
+
+h3 {
+  font-size: var(--heading-h4-size);
+  line-height: var(--heading-h4-line-height);
+  font-weight: var(--body-bold-weight);
+}
+
+a {
+  color: var(--link-primary-default);
+  text-underline-offset: 0.18em;
+
+  &[href] {
+    text-decoration-thickness: 0.0625em;
+    transition:
+      color var(--hover-duration) ease-out,
+      text-decoration-thickness var(--hover-duration) ease-out;
+
+    &:hover {
+      color: var(--link-primary-hover);
+      text-decoration-thickness: 0.12em;
+    }
+
+    &:active {
+      color: var(--link-primary-active);
+    }
+  }
+}

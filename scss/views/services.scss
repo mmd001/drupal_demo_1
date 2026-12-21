@@ -1,0 +1,126 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+@use "../helper/mixin";
+
+// /services page: filters, cards grid and a few page tweaks
+.listing-filters {
+  @include mixin.scroll-fade;
+
+  margin-block-start: 0.625rem;
+
+  // room for the focus ring, the scroll box would cut it off
+  margin-inline: calc(-1 * var(--tedi-dimensions-03));
+  padding: var(--tedi-dimensions-02) var(--tedi-dimensions-03);
+
+  @include bp.media-breakpoint-up(sm) {
+    margin-block-start: var(--tedi-dimensions-10);
+    padding-block: var(--tedi-dimensions-03);
+  }
+
+  .button {
+    padding-inline: var(--tedi-dimensions-11);
+
+    @include bp.media-breakpoint-up(sm) {
+      padding-inline: var(--tedi-dimensions-13);
+    }
+
+    // smaller pills on phones, the rest comes from .button
+    @include bp.media-breakpoint-down(sm) {
+      min-block-size: var(--tedi-dimensions-14);
+      padding-block: 0;
+      font-size: var(--body-small-regular-size);
+    }
+
+    &[aria-pressed="false"]:not(:hover) {
+      border-color: var(--form-input-border-default);
+    }
+
+    &[aria-pressed="true"] {
+      color: var(--general-text-white);
+      background: var(--button-main-primary-background-default);
+      border-color: var(--button-main-primary-background-default);
+    }
+
+    &[aria-pressed="true"]:hover {
+      background: var(--button-main-primary-background-hover);
+      border-color: var(--button-main-primary-background-hover);
+    }
+  }
+}
+
+.service-listing {
+  --gutter: var(--tedi-dimensions-10);
+
+  @include bp.media-breakpoint-up(sm) {
+    --gutter: unset;
+  }
+
+  // Phones only: tweaks on top of the consultation block (paragraph/cta.scss).
+  // Kept as max-width queries, the values above sm belong to cta.scss.
+  .consultation {
+    @include bp.media-breakpoint-down(sm) {
+      padding-block: var(--tedi-dimensions-18);
+    }
+  }
+
+  .consultation-photo {
+    @include bp.media-breakpoint-down(sm) {
+      aspect-ratio: 358 / 224;
+    }
+  }
+
+  .consultation-panel {
+    @include bp.media-breakpoint-down(sm) {
+      margin: calc(-1 * var(--tedi-dimensions-18)) var(--tedi-dimensions-10) 0;
+      padding: var(--tedi-dimensions-13);
+    }
+
+    h2 {
+      @include bp.media-breakpoint-down(sm) {
+        line-height: 1.75rem;
+      }
+    }
+
+    .actions {
+      @include bp.media-breakpoint-down(sm) {
+        gap: var(--tedi-dimensions-10);
+        margin-block-start: calc(
+          var(--tedi-dimensions-10) + var(--tedi-dimensions-03)
+        );
+      }
+    }
+  }
+
+  .consultation-booking summary {
+    @include bp.media-breakpoint-down(sm) {
+      min-block-size: var(--target);
+      padding-inline: var(--tedi-dimensions-07);
+    }
+  }
+}
+
+// section padding on phones, .section owns the rest
+.listing-section {
+  @include bp.media-breakpoint-down(sm) {
+    padding-block: var(--tedi-dimensions-18);
+  }
+
+  h2 {
+    font-size: var(--heading-h5-size);
+    line-height: var(--heading-h4-line-height);
+  }
+}
+
+.listing-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-block-start: var(--tedi-dimensions-13);
+
+  @include bp.media-breakpoint-up(sm) {
+    margin-block-start: var(--tedi-dimensions-14);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include bp.media-breakpoint-up(lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

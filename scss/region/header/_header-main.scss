@@ -1,0 +1,25 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+.header-main {
+  display: grid;
+  position: relative;
+
+  // menu button, logo, account, language
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  column-gap: var(--tedi-dimensions-07);
+  inline-size: 100%;
+  min-block-size: var(--tedi-dimensions-19);
+
+  @include bp.media-breakpoint-up(lg) {
+    position: unset;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    column-gap: var(--tedi-dimensions-13);
+
+    // back to the .wrap width
+    inline-size: min(var(--content), 100% - 2 * var(--gutter));
+    min-block-size: calc(
+      var(--tedi-dimensions-23) + var(--tedi-dimensions-03) +
+        var(--tedi-dimensions-01)
+    );
+  }
+}

@@ -1,0 +1,11 @@
+{#
+/**
+ * @file
+ * Rows of the /services list -> ul.listing-grid
+ */
+#}
+<ul class="listing-grid gap-3" role="list" aria-label="{{ 'Services and programmes'|t }}">
+  {% for row in rows %}
+    <li>{{ row.content }}</li>
+  {% endfor %}
+</ul>

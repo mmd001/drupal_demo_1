@@ -1,0 +1,39 @@
+@use "../helper/mixin";
+
+// View / Edit / Delete tabs
+#block-demo-theme-primary-local-tasks,
+#block-demo-theme-secondary-local-tasks {
+  margin-block-start: var(--tedi-dimensions-13);
+
+  // only the tabs, not the contextual links menu inside the block
+  > ul {
+    @include mixin.scroll-fade;
+
+    display: flex;
+    gap: 0 var(--tedi-dimensions-10);
+    border-block-end: var(--line);
+  }
+
+  > ul > li > a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target);
+    padding-inline: var(--tedi-dimensions-03);
+    border-block-end: var(--general-border-width-selected) solid transparent;
+    color: var(--link-primary-default);
+    text-decoration: none;
+    transition:
+      color var(--hover-duration) ease-out,
+      border-color var(--hover-duration) ease-out;
+
+    &:hover {
+      color: var(--link-primary-hover);
+    }
+  }
+
+  > ul > li > [aria-current] {
+    border-color: var(--general-border-brand);
+    color: var(--general-text-brand);
+    font-weight: var(--body-bold-weight);
+  }
+}

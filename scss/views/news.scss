@@ -1,0 +1,8 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+// News grid
+.news-grid {
+  @include bp.media-breakpoint-up(lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

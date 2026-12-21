@@ -1,0 +1,15 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+.grid-three {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-grid);
+
+  @include bp.media-breakpoint-up(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include bp.media-breakpoint-up(lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,56 @@
+{#
+/**
+ * @file
+ * /services page (services view, page_1).
+ */
+#}
+{{ attach_library('demo_theme/paragraph-cta') }}
+{{ attach_library('demo_theme/views-services') }}
+{{ include('demo_theme:listing-hero', {
+  title: 'Services and programmes'|t,
+  summary: 'Placeholder summary for the services listing page.'|t,
+  image: listing_artwork,
+  image_width: 2880,
+  image_height: 592,
+  crumbs: [{ title: 'Home'|t, url: path('<front>') }],
+}, with_context = false) }}
+
+<section class="section section--soft listing-section" aria-labelledby="results-heading">
+  <div class="wrap">
+    <h2 class="text-bold" id="results-heading">{{ 'Category'|t }}</h2>
+    <div class="listing-filters flex gap-2" role="group" data-scroll-fade aria-labelledby="results-heading" hidden>
+      <button class="button button--secondary button--pill" type="button" data-goal="all" aria-pressed="true">{{ 'All services'|t }}</button>
+      <button class="button button--secondary button--pill" type="button" data-goal="training" aria-pressed="false">{{ 'Training'|t }}</button>
+      <button class="button button--secondary button--pill" type="button" data-goal="onboarding" aria-pressed="false">{{ 'Getting started'|t }}</button>
+      <button class="button button--secondary button--pill" type="button" data-goal="documents" aria-pressed="false">{{ 'Documents'|t }}</button>
+      <button class="button button--secondary button--pill" type="button" data-goal="housing" aria-pressed="false">{{ 'Housing'|t }}</button>
+      <button class="button button--secondary button--pill" type="button" data-goal="community" aria-pressed="false">{{ 'Community'|t }}</button>
+      <button class="button button--secondary button--pill" type="button" data-goal="advice" aria-pressed="false">{{ 'Advice'|t }}</button>
+    </div>
+    <p id="result-count" class="sr-only" role="status"></p>
+    {{ rows }}
+    {{ pager }}
+  </div>
+</section>
+
+<section class="section section--soft consultation" id="consultation" tabindex="-1" aria-labelledby="consult-heading">
+  <div class="wrap consultation-layout">
+    <img class="consultation-photo" src="{{ consultation_photo }}" width="1448" height="1086" alt="{{ 'An adviser meeting with a visitor'|t }}" loading="lazy" decoding="async">
+    <div class="consultation-panel tedi-text--white">
+      <h2 class="text-bold" id="consult-heading">{{ 'Not sure where to start?'|t }}</h2>
+      <p>{{ 'Our advisers can help you find a suitable service.'|t }}</p>
+      <p>{{ 'Consultations are available online or in person.'|t }}</p>
+      <div class="actions flex align-items-start gap-3">
+        <details class="consultation-booking">
+          <summary class="button button--primary button--pill flex">{{ 'Get a Consultation'|t }}</summary>
+          <p>{{ 'Call or email to book a consultation.'|t }}</p>
+          <address class="gap-1">
+            <a href="tel:+15550101">+1 555 0101</a>
+            <a href="mailto:booking@example.com">booking@example.com</a>
+          </address>
+        </details>
+        <a class="text-link" href="#contact">{{ 'Contact Us'|t }}<span class="icon material-symbols material-symbols--outlined" aria-hidden="true">arrow_forward</span></a>
+      </div>
+    </div>
+  </div>
+</section>

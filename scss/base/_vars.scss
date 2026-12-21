@@ -1,0 +1,33 @@
+// Our own variables (on top of TEDI vars)
+:root {
+  color-scheme: light;
+
+  --gutter: clamp(var(--tedi-dimensions-10), 4vw, var(--tedi-dimensions-16));
+  --content: 75rem;
+  --target: var(--tedi-dimensions-17);
+  --line: var(--general-border-width-default) solid
+    var(--general-border-primary);
+  --space-section: clamp(
+    var(--tedi-dimensions-16),
+    5vw,
+    var(--tedi-dimensions-22)
+  );
+  --space-grid: clamp(
+    var(--tedi-dimensions-10),
+    2vw,
+    var(--tedi-dimensions-13)
+  );
+  --hover-duration: 160ms;
+  --hover-scale: 1.05;
+  --color-facebook: #0866ff;
+  --color-youtube: #f00;
+
+  scroll-padding-block: calc(
+      var(--sticky-header-height, 9rem) + var(--tedi-dimensions-05)
+    )
+    var(--tedi-dimensions-05);
+
+  @media (prefers-reduced-motion: reduce) {
+    --hover-duration: 0ms;
+  }
+}

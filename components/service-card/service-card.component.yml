@@ -1,0 +1,26 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Service card
+status: stable
+description: A service or programme rendered as a card.
+props:
+  type: object
+  properties:
+    title:
+      type: string
+      title: Title
+    url:
+      type: string
+      title: Link URL
+    summary:
+      type: string
+      title: Summary
+    link_text:
+      type: string
+      title: Link label
+      description: Link text, "Read more" if empty.
+  required:
+    - title
+    - url
+slots:
+  image:
+    title: Image

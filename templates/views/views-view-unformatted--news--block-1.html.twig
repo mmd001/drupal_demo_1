@@ -1,0 +1,12 @@
+{#
+/**
+ * @file
+ * News block rows rendered as .news-grid.
+ */
+#}
+{{ attach_library('demo_theme/views-news') }}
+<div class="grid-three news-grid gap-3">
+  {% for row in rows %}
+    {{ row.content }}
+  {% endfor %}
+</div>

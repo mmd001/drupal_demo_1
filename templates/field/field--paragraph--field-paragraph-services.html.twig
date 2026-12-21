@@ -1,0 +1,11 @@
+{#
+/**
+ * @file
+ * Service cards in 3 columns.
+ */
+#}
+<ul{{ attributes.addClass('grid-three', 'gap-3') }} role="list">
+  {% for item in items %}
+    <li>{{ item.content }}</li>
+  {% endfor %}
+</ul>

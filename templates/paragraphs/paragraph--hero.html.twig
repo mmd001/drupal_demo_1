@@ -1,0 +1,40 @@
+{#
+/**
+ * @file
+ * Hero at the top of the front page.
+ */
+#}
+{{ attach_library('demo_theme/paragraph-hero') }}
+{% if hero_image_url %}
+  <picture class="hero-artwork">
+    {% if hero_image_mobile_url %}
+      <source media="(max-width: 35.98rem)" srcset="{{ hero_image_mobile_url }}">
+    {% endif %}
+    <img src="{{ hero_image_url }}" alt="" fetchpriority="high">
+  </picture>
+{% endif %}
+<section class="hero tedi-text--white" aria-labelledby="hero-heading">
+  <div class="wrap">
+    <div class="hero-body">
+      {% if paragraph.field_paragraph_heading.value %}
+        <h1 class="text-bold" id="hero-heading">{{ paragraph.field_paragraph_heading.value }}</h1>
+      {% endif %}
+      {% if paragraph.field_paragraph_body.value %}
+        <p>{{ paragraph.field_paragraph_body.value|striptags }}</p>
+      {% endif %}
+      {% if paragraph.field_paragraph_link.0.url or paragraph.field_paragraph_link_secondary.0.url %}
+        <div class="actions flex gap-3">
+          {% if paragraph.field_paragraph_link.0.url %}
+            <a class="button button--primary button--pill" href="{{ paragraph.field_paragraph_link.0.url.toString() }}">{{ paragraph.field_paragraph_link.title ?: paragraph.field_paragraph_link.0.url.toString() }}</a>
+          {% endif %}
+          {% if paragraph.field_paragraph_link_secondary.0.url %}
+            {% set secondary_url = paragraph.field_paragraph_link_secondary.0.url %}
+            <a class="button button--secondary button--pill" href="{{ secondary_url.toString() }}">{{ paragraph.field_paragraph_link_secondary.title ?: secondary_url.toString() }}
+              {%- if secondary_url.isExternal() %}<span class="icon material-symbols material-symbols--outlined" aria-hidden="true">arrow_outward</span>{% endif -%}
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>

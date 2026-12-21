@@ -1,0 +1,11 @@
+{#
+/**
+ * @file
+ * Related services, as a grid.
+ */
+#}
+<div{{ attributes.addClass('demo-grid') }}>
+  {% for item in items %}
+    {{ item.content }}
+  {% endfor %}
+</div>

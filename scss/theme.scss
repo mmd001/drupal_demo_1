@@ -1,0 +1,6 @@
+// TEDI core without icon fonts, plus only the Outlined icons (we don't use the
+// other two styles, no need to load them).
+@use "@tedi-design-system/core/index-without-icons";
+@use "@tedi-design-system/core/icons/outlined";
+
+// Theme styles are separate files in scss/, each one has its own library.

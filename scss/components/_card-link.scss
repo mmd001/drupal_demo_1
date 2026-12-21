@@ -1,0 +1,15 @@
+// Makes the whole card clickable. The card needs position: relative.
+.card-link {
+  color: inherit;
+  text-decoration: none;
+
+  &[href]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}

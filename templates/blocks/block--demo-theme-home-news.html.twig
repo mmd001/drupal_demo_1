@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * Latest news block, front page. Title is hidden.
+ */
+#}
+{{ attach_library('demo_theme/block-home-news') }}
+<section{{ attributes.addClass('section', 'section--soft', 'news') }}>
+  <div class="wrap">
+    <div class="section-heading flex flex-wrap justify-content-between align-items-center">
+      <h2 class="text-bold" id="news-heading">{{ 'Latest news'|t }}</h2>
+      <span class="text-link" role="link" aria-disabled="true">{{ 'All news'|t }}<span class="icon material-symbols material-symbols--outlined" aria-hidden="true">arrow_forward</span></span>
+    </div>
+    {{ title_prefix }}{{ content }}{{ title_suffix }}
+  </div>
+</section>

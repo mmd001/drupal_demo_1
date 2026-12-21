@@ -1,0 +1,83 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+@use "../../scss/helper/mixin";
+
+.news-card {
+  min-inline-size: 0;
+  border: var(--line);
+  border-radius: var(--tedi-radius-03);
+  background: var(--general-surface-primary);
+  overflow: hidden;
+  transition:
+    background-color var(--hover-duration) ease-out,
+    border-color var(--hover-duration) ease-out;
+
+  &:hover {
+    border-color: var(--general-border-brand);
+  }
+
+  &:has(.card-link[href]) {
+    position: relative;
+
+    &:is(:hover, :active) img {
+      transform: scale(var(--hover-scale));
+    }
+
+    &:active {
+      --hover-duration: 0ms;
+
+      border-color: var(--general-border-brand);
+      background: var(--general-surface-brand-quaternary);
+    }
+  }
+
+  &:hover .news-headline a[href] {
+    color: var(--link-primary-hover);
+  }
+
+  &:active .news-headline a[href] {
+    color: var(--link-primary-active);
+  }
+
+  &:has(.card-link:focus-visible) {
+    outline: 0.1875rem solid var(--general-border-brand);
+    outline-offset: 0.1875rem;
+  }
+
+  .news-image {
+    overflow: hidden;
+  }
+
+  img {
+    transition: transform var(--hover-duration) ease-out;
+    inline-size: 100%;
+    block-size: 11.125rem;
+    object-fit: cover;
+    background: var(--general-surface-brand-quaternary);
+
+    &[src$="news-maintenance.png"] {
+      object-position: center top;
+    }
+  }
+
+  h3 {
+    font-size: var(--heading-h5-size);
+    line-height: var(--heading-h5-line-height);
+
+    @include bp.media-breakpoint-up(md) {
+      line-height: var(--heading-h4-line-height);
+    }
+  }
+}
+
+.news-body {
+  display: grid;
+  padding: var(--tedi-dimensions-10);
+}
+
+.news-headline {
+  @include mixin.truncate-lines(3);
+
+  a[href] {
+    transition: color var(--hover-duration) ease-out;
+  }
+}

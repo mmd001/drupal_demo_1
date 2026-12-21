@@ -1,0 +1,30 @@
+{#
+/**
+ * @file
+ * Page components field.
+ *
+ * Hero and goal cards go into one .homepage-intro wrapper. No extra <div>
+ * per item here, the CSS needs them as direct children.
+ */
+#}
+{% set intro_types = ['hero', 'goal_cards'] %}
+{% set intro_open = false %}
+{% for item in items %}
+  {% set bundle = item.content['#paragraph'] is defined ? item.content['#paragraph'].bundle : '' %}
+  {% if bundle in intro_types %}
+    {% if not intro_open %}
+      {{ attach_library('demo_theme/paragraph-hero') }}
+      <div class="homepage-intro">
+      {% set intro_open = true %}
+    {% endif %}
+    {{ item.content }}
+    {% if bundle == 'goal_cards' %}
+      </div>
+      {% set intro_open = false %}
+    {% endif %}
+  {% else %}
+    {% if intro_open %}</div>{% set intro_open = false %}{% endif %}
+    {{ item.content }}
+  {% endif %}
+{% endfor %}
+{% if intro_open %}</div>{% endif %}

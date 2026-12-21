@@ -1,0 +1,119 @@
+.field {
+  label {
+    font-weight: var(--body-bold-weight);
+    margin-block-end: var(--tedi-dimensions-05);
+  }
+
+  :is(input, select):hover {
+    border-color: var(--form-input-border-focus);
+  }
+
+  [aria-invalid="true"] {
+    border: var(--general-border-width-selected) solid
+      var(--general-icon-danger);
+  }
+
+  input,
+  select {
+    min-block-size: var(--target);
+    inline-size: 100%;
+    padding: var(--tedi-dimensions-05) var(--tedi-dimensions-07);
+    border: var(--general-border-width-default) solid
+      var(--form-input-border-default);
+    border-radius: var(--form-field-radius);
+    background: var(--general-surface-primary);
+    transition: border-color var(--hover-duration) ease-out;
+  }
+}
+
+.form-row {
+  flex-wrap: wrap;
+  gap: var(--tedi-dimensions-05);
+
+  > .field {
+    min-inline-size: 0;
+    flex: 1 1 13rem;
+  }
+}
+
+// Drupal user forms: login, register, password reset, profile
+:is(.user-login-form, .user-pass, .user-register-form) {
+  inline-size: 100%;
+  max-inline-size: 28rem;
+}
+
+.form-item {
+  margin-block-end: var(--tedi-dimensions-10);
+
+  > label:first-child {
+    display: block;
+    margin-block-end: var(--tedi-dimensions-05);
+    font-weight: var(--body-bold-weight);
+  }
+
+  > :is(input, select, textarea):not(
+      [type="checkbox"],
+      [type="radio"],
+      [type="submit"],
+      [type="button"],
+      [type="hidden"]
+    ) {
+    min-block-size: var(--target);
+    inline-size: 100%;
+    padding: var(--tedi-dimensions-05) var(--tedi-dimensions-07);
+    border: var(--general-border-width-default) solid
+      var(--form-input-border-default);
+    border-radius: var(--form-field-radius);
+    background: var(--general-surface-primary);
+    transition: border-color var(--hover-duration) ease-out;
+  }
+
+  > :is(input, select, textarea):not([type="submit"], [type="hidden"]):hover {
+    border-color: var(--form-input-border-focus);
+  }
+
+  > :is(input, textarea)::placeholder {
+    color: var(--general-text-tertiary);
+    opacity: 1;
+  }
+
+  > [aria-invalid="true"] {
+    border: var(--general-border-width-selected) solid
+      var(--general-icon-danger);
+  }
+}
+
+.form-item--error-message {
+  margin-block-start: var(--tedi-dimensions-05);
+  color: var(--general-icon-danger);
+  font-weight: var(--body-bold-weight);
+}
+
+.form-item .description,
+.form-item__description {
+  margin-block-start: var(--tedi-dimensions-05);
+  color: var(--general-text-secondary);
+  font-size: var(--body-small-regular-size);
+  line-height: var(--body-small-regular-line-height);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tedi-dimensions-07);
+  margin-block-start: var(--tedi-dimensions-13);
+}
+
+.form-actions .button,
+.form-submit {
+  background: var(--button-main-primary-background-default);
+  border-color: var(--button-main-primary-background-default);
+  color: var(--general-text-white);
+
+  &:hover {
+    background: var(--button-main-primary-background-hover);
+    border-color: var(--button-main-primary-background-hover);
+    color: var(--general-text-white);
+  }
+}

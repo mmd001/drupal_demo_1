@@ -1,0 +1,107 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+.listing-hero {
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--tedi-dimensions-13) var(--tedi-dimensions-18);
+  overflow: clip;
+  color: var(--general-text-white);
+  background: linear-gradient(
+    110deg,
+    var(--general-surface-brand-primary),
+    var(--general-surface-brand-secondary)
+  );
+
+  @include bp.media-breakpoint-up(sm) {
+    padding-block: var(--tedi-dimensions-18) var(--tedi-dimensions-22);
+  }
+
+  :focus-visible {
+    outline-color: currentcolor;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 3.34vw, 3rem);
+    line-height: 2.25rem;
+
+    @include bp.media-breakpoint-up(sm) {
+      line-height: calc(7 / 6);
+    }
+  }
+
+  p {
+    margin-block-start: var(--tedi-dimensions-07);
+
+    @include bp.media-breakpoint-up(sm) {
+      margin-block-start: var(--tedi-dimensions-13);
+    }
+  }
+}
+
+.listing-artwork {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+
+  // keep the top of the artwork visible
+  object-position: 52.78% top;
+  display: none;
+
+  @include bp.media-breakpoint-up(md) {
+    display: block;
+  }
+}
+
+.listing-breadcrumb {
+  margin-block-end: var(--tedi-dimensions-14);
+
+  @include bp.media-breakpoint-up(sm) {
+    margin-block-end: var(--tedi-dimensions-18);
+  }
+
+  a[href] {
+    color: inherit;
+  }
+
+  .icon {
+    font-size: var(--tedi-dimensions-10);
+  }
+}
+
+.listing-hero-body {
+  max-inline-size: 40rem;
+
+  @include bp.media-breakpoint-up(md) {
+    max-inline-size: min(52.5%, 37.125rem);
+  }
+}
+
+.listing-crumbs {
+  display: flex;
+}
+
+// with a back link, phones get just "Back" instead of the full path
+.listing-crumbs--has-back {
+  display: none;
+
+  @include bp.media-breakpoint-up(sm) {
+    display: flex;
+  }
+}
+
+.listing-back {
+  display: inline-flex;
+  gap: var(--tedi-dimensions-05);
+  text-decoration: none;
+  align-items: center;
+
+  @include bp.media-breakpoint-up(sm) {
+    gap: unset;
+    text-decoration: unset;
+    display: none;
+    align-items: unset;
+  }
+}

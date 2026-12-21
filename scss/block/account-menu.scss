@@ -1,0 +1,29 @@
+// Account links in the header
+#block-demo-theme-account-menu {
+  &,
+  ul {
+    display: flex;
+    align-items: center;
+  }
+
+  .header-languages & {
+    padding-inline-end: var(--tedi-dimensions-13);
+    margin-inline-end: var(--tedi-dimensions-10);
+    border-inline-end: var(--line);
+  }
+
+  // mobile dropdown, stacked
+  .header-picker-panel & {
+    &,
+    ul {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    a {
+      justify-content: flex-start;
+      padding-inline: var(--tedi-dimensions-10);
+      white-space: nowrap;
+    }
+  }
+}

@@ -1,0 +1,31 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+// Language links
+:is(.languages, .header-picker-panel) {
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline: var(--tedi-dimensions-05);
+    min-block-size: var(--target);
+    min-inline-size: var(--target);
+    font-size: var(--body-small-regular-size);
+  }
+
+  [aria-current] {
+    color: var(--link-primary-active);
+    font-weight: var(--body-bold-weight);
+    text-decoration: none;
+  }
+}
+
+.site-header :is(.languages, .header-picker-panel) a {
+  transition:
+    background-color var(--hover-duration) ease-out,
+    color var(--hover-duration) ease-out;
+
+  &:is(:hover, :focus-visible) {
+    background-color: var(--general-surface-brand-quaternary);
+    color: var(--link-primary-active);
+  }
+}

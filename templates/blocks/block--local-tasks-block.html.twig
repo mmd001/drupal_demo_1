@@ -1,0 +1,17 @@
+{#
+/**
+ * @file
+ * View / Edit tabs. Same markup as core, we only attach our CSS.
+ */
+#}
+{{ attach_library('demo_theme/block-local-tasks') }}
+<div{{ attributes }}>
+  {{ title_prefix }}
+  {% if label %}
+    <h2{{ title_attributes }}>{{ label }}</h2>
+  {% endif %}
+  {{ title_suffix }}
+  {% block content %}
+    {{ content }}
+  {% endblock %}
+</div>

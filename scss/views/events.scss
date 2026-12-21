@@ -1,0 +1,15 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+// Events view list
+.event-list {
+  display: grid;
+  gap: var(--tedi-dimensions-05);
+
+  @include bp.media-breakpoint-up(sm) {
+    gap: var(--tedi-dimensions-10);
+  }
+
+  @include bp.media-breakpoint-up(md) {
+    gap: var(--tedi-dimensions-05);
+  }
+}

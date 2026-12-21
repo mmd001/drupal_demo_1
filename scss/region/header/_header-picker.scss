@@ -1,0 +1,91 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+.languages {
+  display: flex;
+  align-items: center;
+}
+
+.header-languages {
+  display: none;
+
+  @include bp.media-breakpoint-up(lg) {
+    display: flex;
+  }
+}
+
+.header-picker {
+  position: relative;
+  z-index: 4;
+  display: block;
+
+  @include bp.media-breakpoint-up(lg) {
+    display: none;
+  }
+
+  > summary {
+    display: flex;
+    align-items: center;
+    gap: var(--tedi-dimensions-05);
+    min-block-size: var(--target);
+    padding-inline: var(--tedi-dimensions-10);
+    color: var(--general-text-brand);
+
+    .icon {
+      font-size: var(--tedi-dimensions-10);
+    }
+  }
+
+  &[open] > summary .icon {
+    transform: rotate(180deg);
+  }
+}
+
+// Account button: just the user icon
+.account-picker {
+  // no grid gap between account and language, padding is enough
+  margin-inline-end: calc(-1 * var(--tedi-dimensions-07));
+
+  > summary {
+    justify-content: center;
+    min-inline-size: var(--target);
+    padding-inline: 0;
+
+    .icon {
+      font-size: var(--tedi-dimensions-13);
+    }
+  }
+
+  &[open] > summary .icon {
+    transform: none;
+  }
+}
+
+.header-picker-panel {
+  position: absolute;
+  inset-block-start: 100%;
+
+  // don't stick to the screen edge
+  inset-inline-end: var(--tedi-dimensions-05);
+  z-index: 2;
+  flex-direction: column;
+  align-items: stretch;
+  min-inline-size: 5rem;
+  border: var(--line);
+  background: var(--general-surface-primary);
+  box-shadow: 0 var(--tedi-dimensions-05) var(--tedi-dimensions-13)
+    var(--general-effect-colors-elevation-dropdown-area-drop-shadow);
+}
+
+.site-header {
+  .header-picker > summary {
+    transition:
+      background-color var(--hover-duration) ease-out,
+      color var(--hover-duration) ease-out;
+  }
+
+  .header-picker > summary:is(:hover, :focus-visible),
+  .header-picker[open] > summary {
+    background-color: var(--general-surface-brand-quaternary);
+    color: var(--link-primary-active);
+  }
+}

@@ -1,0 +1,365 @@
+<?php
+
+/**
+ * @file
+ * Preprocess functions for demo_theme.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Component\Utility\Html;
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Language\LanguageInterface;
+use Drupal\Core\Url;
+
+/**
+ * Category term ID => filter slug used on /services.
+ *
+ * Keep in sync with the data-goal buttons.
+ */
+function demo_theme_service_goal_map(): array {
+  return [
+    1 => 'training',
+    2 => 'onboarding',
+    3 => 'documents',
+    4 => 'housing',
+    5 => 'community',
+    6 => 'advice',
+  ];
+}
+
+/**
+ * Icon per category.
+ *
+ * @todo: Move icons to the Icon API, set them per taxonomy term.
+ */
+function demo_theme_service_symbol_map(): array {
+  return [
+    'training' => 'import_contacts',
+    'onboarding' => 'flag',
+    'documents' => 'assignment_ind',
+    'housing' => 'home',
+    'community' => 'groups',
+    'advice' => 'forum',
+  ];
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for html.html.twig.
+ */
+function demo_theme_preprocess_html(array &$variables): void {
+  // lang attribute for screen readers
+  $variables['html_attributes']['lang'] = \Drupal::languageManager()
+    ->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)
+    ->getId();
+}
+
+/**
+ * Short codes and full names for the language switcher.
+ */
+function demo_theme_language_map(): array {
+  return [
+    'en' => ['code' => 'ENG', 'name' => 'English'],
+    'de' => ['code' => 'DEU', 'name' => 'Deutsch'],
+    'fr' => ['code' => 'FRA', 'name' => 'Français'],
+  ];
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for page.html.twig.
+ *
+ * Adds current_language (code + name) for the mobile picker.
+ */
+function demo_theme_preprocess_page(array &$variables): void {
+  $langcode = \Drupal::languageManager()
+    ->getCurrentLanguage(LanguageInterface::TYPE_INTERFACE)
+    ->getId();
+  $map = demo_theme_language_map();
+  $variables['current_language'] = $map[$langcode] ?? [
+    'code' => strtoupper($langcode),
+    'name' => $langcode,
+  ];
+
+  // /services page
+  $variables['service_listing'] = \Drupal::routeMatch()
+    ->getRouteName() === 'view.services.page_1';
+
+  // service node page
+  $node = $variables['node'] ?? NULL;
+  $variables['service_detail'] = $node instanceof EntityInterface
+    && $node->getEntityTypeId() === 'node'
+    && $node->bundle() === 'service'
+    && \Drupal::routeMatch()->getRouteName() === 'entity.node.canonical';
+
+  // Login, password reset, profile etc. have no .wrap of their own,
+  // page.html.twig adds it when this flag is set.
+  $route = (string) \Drupal::routeMatch()->getRouteName();
+  $variables['user_page'] = str_starts_with($route, 'user.') || str_starts_with($route, 'entity.user.');
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for node templates.
+ *
+ * Category slug, label and icon for the service cards.
+ */
+function demo_theme_preprocess_node(array &$variables): void {
+  /** @var \Drupal\node\NodeInterface $node */
+  $node = $variables['node'];
+  if ($node->bundle() !== 'service') {
+    return;
+  }
+
+  $terms = $node->get('field_service_category')->referencedEntities();
+  $term = $terms ? reset($terms) : NULL;
+  // translated term
+  if ($term) {
+    $term = \Drupal::service('entity.repository')->getTranslationFromContext($term);
+  }
+  $tid = $term ? (int) $term->id() : 0;
+  $goal = demo_theme_service_goal_map()[$tid] ?? 'all';
+
+  $variables['service_goal'] = $goal;
+  $variables['service_symbol'] = demo_theme_service_symbol_map()[$goal] ?? 'apps';
+  $variables['service_category_label'] = $term ? $term->label() : '';
+
+  if (($variables['view_mode'] ?? '') === 'full') {
+    demo_theme_preprocess_service_detail($variables, $node);
+  }
+}
+
+/**
+ * Extra variables for node--service--full.html.twig.
+ */
+function demo_theme_preprocess_service_detail(array &$variables, $node): void {
+  $variables['service_hero_image'] = demo_theme_media_image_url($node->get('field_service_hero')->referencedEntities());
+  $variables['service_funding_figure'] = demo_theme_media_image_url($node->get('field_service_funding_figure')->referencedEntities());
+  $variables['service_intro_heading'] = trim((string) $node->get('field_service_intro_heading')->value);
+
+  $sections = [];
+  $tabs = [];
+  $repository = \Drupal::service('entity.repository');
+  $langcode = $node->language()->getId();
+  foreach ($node->get('field_service_sections')->referencedEntities() as $paragraph) {
+    $paragraph = $repository->getTranslationFromContext($paragraph, $langcode);
+    $heading = trim((string) $paragraph->get('field_paragraph_heading')->value);
+    $id = $heading !== '' ? Html::cleanCssIdentifier($heading) : 'section-' . $paragraph->id();
+    $sections[] = [
+      'id' => $id,
+      'heading' => $heading,
+      'body' => $paragraph->get('field_paragraph_body')->view(['label' => 'hidden']),
+    ];
+    if ($heading !== '') {
+      $tabs[] = ['label' => $heading];
+    }
+  }
+  $variables['service_sections'] = $sections;
+  $variables['service_tabs'] = $tabs;
+
+  $variables['service_events'] = views_embed_view('events', 'block_1');
+}
+
+/**
+ * Image URL of the first media item.
+ *
+ * @param \Drupal\Core\Entity\EntityInterface[] $media
+ *   Referenced media entities.
+ */
+function demo_theme_media_image_url(array $media): string {
+  $media = $media ? reset($media) : NULL;
+  if (!$media || !$media->hasField('field_media_image') || $media->get('field_media_image')->isEmpty()) {
+    return '';
+  }
+  $file = $media->get('field_media_image')->entity;
+  return $file ? \Drupal::service('file_url_generator')->generateAbsoluteString($file->getFileUri()) : '';
+}
+
+/**
+ * Mobile version of a media image, if there is one.
+ *
+ * Found by file name: front-hero.webp -> front-hero-mobile.webp.
+ *
+ * @param \Drupal\Core\Entity\EntityInterface[] $media
+ *   Referenced media entities.
+ */
+function demo_theme_media_image_mobile_url(array $media): string {
+  $media = $media ? reset($media) : NULL;
+  if (!$media || !$media->hasField('field_media_image') || $media->get('field_media_image')->isEmpty()) {
+    return '';
+  }
+  $file = $media->get('field_media_image')->entity;
+  if (!$file) {
+    return '';
+  }
+  $uri = $file->getFileUri();
+  $mobile_uri = preg_replace('/\.(webp|jpe?g|png)$/i', '-mobile.$1', $uri);
+  if ($mobile_uri === $uri || !file_exists($mobile_uri)) {
+    return '';
+  }
+  return \Drupal::service('file_url_generator')->generateAbsoluteString($mobile_uri);
+}
+
+/**
+ * URL of an image from the theme folder.
+ */
+function demo_theme_theme_image(string $filename): string {
+  $path = \Drupal::service('extension.list.theme')->getPath('demo_theme');
+  return base_path() . $path . '/images/' . $filename;
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for menu--footer-follow.html.twig.
+ *
+ * Adds a logo URL to the Facebook / YouTube links.
+ */
+function demo_theme_preprocess_menu__footer_follow(array &$variables): void {
+  $icons = [
+    'facebook' => 'facebook-logo.svg',
+    'youtube' => 'youtube-logo.svg',
+  ];
+  foreach ($variables['items'] as &$item) {
+    $key = mb_strtolower(trim((string) $item['title']));
+    $item['icon_url'] = isset($icons[$key]) ? demo_theme_theme_image($icons[$key]) : NULL;
+    $item['icon_name'] = isset($icons[$key]) ? $key : NULL;
+  }
+  unset($item);
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for hero paragraphs.
+ */
+function demo_theme_preprocess_paragraph__hero(array &$variables): void {
+  /** @var \Drupal\paragraphs\ParagraphInterface $paragraph */
+  $paragraph = $variables['paragraph'];
+  $media = $paragraph->get('field_paragraph_image')->referencedEntities();
+  $variables['hero_image_url'] = demo_theme_media_image_url($media);
+  $variables['hero_image_mobile_url'] = demo_theme_media_image_mobile_url($media);
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for the cta paragraph.
+ */
+function demo_theme_preprocess_paragraph__cta(array &$variables): void {
+  $variables['consultation_photo'] = demo_theme_theme_image('consultation.svg');
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for the services listing page.
+ */
+function demo_theme_preprocess_views_view__services__page_1(array &$variables): void {
+  $variables['listing_artwork'] = demo_theme_theme_image('listing-hero.svg');
+  $variables['consultation_photo'] = demo_theme_theme_image('consultation.svg');
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for goal cards paragraphs.
+ */
+function demo_theme_preprocess_paragraph__goal_cards(array &$variables): void {
+  /** @var \Drupal\paragraphs\ParagraphInterface $paragraph */
+  $paragraph = $variables['paragraph'];
+  $goals = demo_theme_service_goal_map();
+  $symbols = demo_theme_service_symbol_map();
+  $cards = [];
+
+  foreach ($paragraph->get('field_paragraph_categories')->referencedEntities() as $term) {
+    // use the translation if there is one
+    $term = \Drupal::service('entity.repository')->getTranslationFromContext($term);
+    $goal = $goals[(int) $term->id()] ?? 'all';
+    $title = $term->hasField('field_goal_title') && !$term->get('field_goal_title')->isEmpty()
+      ? trim((string) $term->get('field_goal_title')->value)
+      : '';
+    $cards[] = [
+      'title' => $title !== '' ? $title : $term->label(),
+      'description' => strip_tags((string) $term->get('description')->value),
+      'icon' => $symbols[$goal] ?? 'apps',
+      'url' => Url::fromRoute('view.services.page_1', [], ['query' => ['goal' => $goal]])->toString(),
+    ];
+  }
+
+  $variables['goal_cards'] = $cards;
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for links--language-block.html.twig.
+ *
+ * ENG/DEU/FRA as link text, full language name for screen readers.
+ */
+function demo_theme_preprocess_links__language_block(array &$variables): void {
+  $map = demo_theme_language_map();
+
+  // The "language" key is gone at this point (template_preprocess_links()
+  // rebuilt the items), but data-drupal-language still has the langcode.
+  foreach ($variables['links'] as &$item) {
+    $langcode = (string) ($item['attributes']['data-drupal-language'] ?? '');
+    if (!isset($map[$langcode])) {
+      continue;
+    }
+
+    $label = $map[$langcode]['code'];
+    $item['text'] = $label;
+
+    if (isset($item['link'])) {
+      $item['link']['#title'] = $label;
+      $item['link']['#options']['attributes'] = ($item['link']['#options']['attributes'] ?? []) + [
+        'lang' => $langcode,
+        'hreflang' => $langcode,
+        'aria-label' => $label . ' – ' . $map[$langcode]['name'],
+      ];
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for block templates.
+ *
+ * Translate the footer column headings instead of via block configuration.
+ */
+function demo_theme_preprocess_block(array &$variables): void {
+  $labels = [
+    'demo_theme_footer_explore' => [
+      'en' => 'Explore',
+      'de' => 'Themen',
+      'fr' => 'Explorer',
+    ],
+    'demo_theme_footer_services' => [
+      'en' => 'Services and resources',
+      'de' => 'Leistungen und Materialien',
+      'fr' => 'Services et ressources',
+    ],
+    'demo_theme_footer_policies' => [
+      'en' => 'Website information',
+      'de' => 'Informationen zur Website',
+      'fr' => 'Informations sur le site',
+    ],
+    'demo_theme_footer_follow' => [
+      'en' => 'Follow us',
+      'de' => 'Folgen Sie uns',
+      'fr' => 'Suivez-nous',
+    ],
+  ];
+
+  $id = (string) ($variables['elements']['#id'] ?? '');
+  if (!isset($labels[$id])) {
+    return;
+  }
+
+  // social block: title is hidden
+  if ($id === 'demo_theme_footer_follow') {
+    $variables['label'] = '';
+    return;
+  }
+
+  $langcode = \Drupal::languageManager()
+    ->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)
+    ->getId();
+  $variables['label'] = $labels[$id][$langcode] ?? $labels[$id]['en'];
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for field templates.
+ */
+function demo_theme_preprocess_field(array &$variables): void {
+  // rich text gets .text-content, so its lists can be styled site-wide
+  if (in_array($variables['field_type'], ['text', 'text_long', 'text_with_summary'], TRUE)) {
+    $variables['attributes']['class'][] = 'text-content';
+  }
+}

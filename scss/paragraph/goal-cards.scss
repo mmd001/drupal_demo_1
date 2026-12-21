@@ -1,0 +1,95 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+// Goal cards under the hero. They overlap it by --goal-overlap (see hero.scss).
+.goals {
+  grid-row: 2;
+  position: relative;
+  margin-block-start: calc(-1 * var(--goal-overlap));
+  padding-block: 0 var(--tedi-dimensions-23);
+  background: transparent;
+  padding-block-end: var(--tedi-dimensions-18);
+
+  @include bp.media-breakpoint-up(sm) {
+    background: linear-gradient(
+      to bottom,
+      transparent calc(100% - 13rem),
+      var(--general-surface-brand-quaternary) calc(100% - 9rem)
+    );
+  }
+
+  @include bp.media-breakpoint-up(lg) {
+    padding-block-end: var(--tedi-dimensions-23);
+    background: linear-gradient(
+      transparent var(--goal-overlap),
+      var(--general-surface-brand-quaternary) var(--goal-overlap)
+    );
+  }
+}
+
+.goal-grid > li {
+  min-inline-size: 0;
+  min-block-size: 0;
+
+  @include bp.media-breakpoint-up(sm) {
+    min-block-size: 14.75rem;
+  }
+}
+
+.goal-actions {
+  align-items: stretch;
+  margin-block-start: var(--tedi-dimensions-18);
+  flex-direction: column;
+
+  @include bp.media-breakpoint-up(sm) {
+    flex-direction: unset;
+    align-items: flex-start;
+  }
+
+  .button {
+    flex: 0 0 auto;
+  }
+}
+
+.partner-info {
+  min-inline-size: 0;
+
+  &[open] {
+    background: var(--general-surface-brand-quaternary);
+
+    @include bp.media-breakpoint-up(lg) {
+      background: unset;
+    }
+  }
+
+  summary {
+    inline-size: fit-content;
+    min-block-size: var(--body-regular-line-height);
+    color: var(--link-primary-default);
+    line-height: var(--body-small-regular-line-height);
+    transition: color var(--hover-duration) ease-out;
+
+    @include bp.media-breakpoint-up(sm) {
+      min-block-size: var(--tedi-dimensions-16);
+    }
+
+    span:first-child {
+      text-decoration: underline;
+    }
+
+    &:hover {
+      color: var(--link-primary-hover);
+    }
+
+    .icon {
+      font-size: var(--tedi-dimensions-10);
+    }
+  }
+
+  &[open] summary .icon {
+    transform: rotate(90deg);
+  }
+
+  p {
+    max-inline-size: 68ch;
+  }
+}

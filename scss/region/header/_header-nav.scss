@@ -1,0 +1,61 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+.header-nav {
+  overflow-y: auto;
+  background: var(--general-surface-brand-primary);
+
+  @include bp.media-breakpoint-up(lg) {
+    overflow-y: unset;
+  }
+
+  :focus-visible {
+    outline-color: var(--general-text-white);
+    outline-offset: calc(-1 * var(--tedi-dimensions-03));
+  }
+}
+
+.header-nav-inner {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+
+  @include bp.media-breakpoint-up(lg) {
+    display: flex;
+
+    // back to the .wrap width
+    inline-size: min(var(--content), 100% - 2 * var(--gutter));
+  }
+}
+
+// Dark overlay when the mobile menu is open
+.nav-scrim {
+  display: none;
+}
+
+// The drawer only opens below lg (demo-theme.js), so no desktop resets here.
+// --drawer-top is set in demo-theme.js when the menu opens.
+.site-header {
+  &:has(.nav-toggle[aria-expanded="true"]) .nav-scrim {
+    display: block;
+    position: fixed;
+    inset: var(
+        --drawer-top,
+        calc(var(--tedi-dimensions-19) + var(--admin-offset))
+      )
+      0 0;
+    z-index: 1;
+    background: var(--general-surface-overlay);
+  }
+
+  &:has(.nav-toggle[aria-expanded="true"]) .header-nav {
+    position: fixed;
+    inset: var(
+        --drawer-top,
+        calc(var(--tedi-dimensions-19) + var(--admin-offset))
+      )
+      auto 0 0;
+    z-index: 2;
+    inline-size: min(20rem, 100% - var(--tedi-dimensions-19));
+    overscroll-behavior: contain;
+  }
+}

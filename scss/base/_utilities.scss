@@ -1,0 +1,24 @@
+// Helpers. For .sr-only and text sizes/colors use the TEDI classes.
+.wrap {
+  inline-size: min(var(--content), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: fixed;
+  inset: var(--tedi-dimensions-07) auto auto var(--gutter);
+  z-index: 12;
+
+  &:not(:focus) {
+    clip-path: inset(50%);
+  }
+}
+
+// Only the size here, the icon font itself is TEDI's .material-symbols
+.icon {
+  font-size: var(--tedi-dimensions-13);
+  flex: none;
+  block-size: 1em;
+  inline-size: 1em;
+  overflow: hidden;
+}

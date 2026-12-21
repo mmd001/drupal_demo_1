@@ -1,0 +1,12 @@
+{#
+/**
+ * @file
+ * Service teaser (related services etc).
+ */
+#}
+{{ include('demo_theme:service-card', {
+  title: node.label,
+  url: url,
+  summary: node.field_service_summary.value,
+  image: node.field_service_image.isEmpty ? null : content.field_service_image,
+}, with_context = false) }}

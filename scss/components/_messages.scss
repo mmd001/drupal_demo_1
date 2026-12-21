@@ -1,0 +1,31 @@
+.messages {
+  padding: var(--tedi-dimensions-10);
+  border-inline-start: var(--tedi-dimensions-03) solid
+    var(--general-border-brand);
+  border-radius: var(--card-radius-rounded);
+  background: var(--general-surface-brand-quaternary);
+
+  + .messages {
+    margin-block-start: var(--tedi-dimensions-05);
+  }
+}
+
+.messages--error {
+  border-color: var(--general-icon-danger);
+  background: var(--status-badge-background-danger);
+}
+
+.messages--status,
+.messages--success {
+  border-color: var(--general-icon-success);
+  background: var(--status-badge-background-success);
+}
+
+.messages--warning {
+  border-color: var(--general-border-secondary);
+  background: var(--general-surface-tertiary);
+}
+
+.messages__title {
+  font-weight: var(--body-bold-weight);
+}

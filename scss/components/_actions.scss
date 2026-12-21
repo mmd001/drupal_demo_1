@@ -1,0 +1,9 @@
+.actions {
+  flex-wrap: wrap;
+  gap: var(--tedi-dimensions-07);
+  align-items: center;
+
+  > * {
+    max-inline-size: 100%;
+  }
+}

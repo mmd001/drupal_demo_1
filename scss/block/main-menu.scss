@@ -1,0 +1,172 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+// Main menu
+.nav-list {
+  display: block;
+
+  @include bp.media-breakpoint-up(lg) {
+    display: flex;
+  }
+
+  > li + li {
+    border-block-start: var(--general-border-width-default) solid
+      var(--link-primary-active);
+
+    @include bp.media-breakpoint-up(lg) {
+      border-block-start: unset;
+    }
+  }
+
+  > li:nth-last-child(2) .submenu {
+    inset-inline: auto 0;
+  }
+}
+
+.nav-group {
+  position: relative;
+
+  > summary {
+    justify-content: space-between;
+    gap: var(--tedi-dimensions-05);
+    min-block-size: var(--tedi-dimensions-19);
+    padding-block: var(--tedi-dimensions-05);
+    padding-inline: var(--tedi-dimensions-10) var(--tedi-dimensions-13);
+    text-decoration: none;
+    transition: background-color var(--hover-duration) ease-out;
+
+    @include bp.media-breakpoint-up(lg) {
+      justify-content: unset;
+      min-block-size: var(--target);
+      padding-inline: var(--tedi-dimensions-05);
+      gap: var(--tedi-dimensions-03);
+      font-size: var(--body-small-regular-size);
+    }
+
+    @include bp.media-breakpoint-up(xl) {
+      padding-inline: clamp(
+        var(--tedi-dimensions-05),
+        1vw,
+        var(--tedi-dimensions-10)
+      );
+      gap: var(--tedi-dimensions-05);
+      font-size: unset;
+    }
+
+    .icon {
+      font-size: var(--tedi-dimensions-13);
+
+      @include bp.media-breakpoint-up(lg) {
+        font-size: var(--tedi-dimensions-10);
+      }
+    }
+  }
+
+  // Hidden bold copy of the label keeps the width fixed,
+  // otherwise items jump when a group opens and the text turns bold.
+  .nav-group-label {
+    display: inline-flex;
+    flex-direction: column;
+
+    &::after {
+      content: attr(data-text);
+      block-size: 0;
+      overflow: hidden;
+      visibility: hidden;
+      font-weight: var(--body-bold-weight);
+      user-select: none;
+      pointer-events: none;
+    }
+  }
+
+  &[open] > summary {
+    font-weight: var(--body-bold-weight);
+
+    .icon {
+      transform: rotate(180deg);
+    }
+  }
+
+  > summary:hover,
+  &[open] > summary {
+    background: var(--link-primary-active);
+  }
+}
+
+// Contact link (last item)
+.header-contact {
+  gap: var(--tedi-dimensions-05);
+  min-block-size: var(--tedi-dimensions-19);
+  padding-block: var(--tedi-dimensions-05);
+  padding-inline: var(--tedi-dimensions-10) var(--tedi-dimensions-13);
+  color: var(--general-text-white);
+  text-decoration: none;
+  transition: background-color var(--hover-duration) ease-out;
+
+  @include bp.media-breakpoint-up(lg) {
+    gap: var(--tedi-dimensions-03);
+    min-block-size: var(--target);
+    font-size: var(--body-small-regular-size);
+    padding-inline: var(--tedi-dimensions-05);
+  }
+
+  @include bp.media-breakpoint-up(xl) {
+    gap: var(--tedi-dimensions-05);
+    font-size: unset;
+    padding-inline: clamp(
+      var(--tedi-dimensions-05),
+      1vw,
+      var(--tedi-dimensions-10)
+    );
+  }
+
+  &:hover {
+    background: var(--link-primary-active);
+  }
+}
+
+.header-nav .header-contact[href]:is(:hover, :active) {
+  color: var(--general-text-white);
+}
+
+.submenu {
+  position: static;
+  inset-block-start: 100%;
+  z-index: 2;
+  box-shadow: none;
+  inset-inline-start: 0;
+  inline-size: auto;
+  padding: var(--tedi-dimensions-05) var(--tedi-dimensions-13);
+  background: var(--link-primary-active);
+
+  @include bp.media-breakpoint-up(lg) {
+    inline-size: max(100%, 20rem);
+    padding: var(--tedi-dimensions-14);
+    position: absolute;
+    box-shadow: 0 var(--tedi-dimensions-05) var(--tedi-dimensions-13)
+      var(--general-effect-colors-elevation-dropdown-area-drop-shadow);
+  }
+
+  ul {
+    border-inline-start: var(--general-border-width-default) solid
+      var(--general-surface-brand-tertiary);
+  }
+
+  li > :is(a, span) {
+    min-block-size: var(--target);
+    padding-inline: var(--tedi-dimensions-05);
+    color: var(--general-surface-brand-tertiary);
+    text-decoration: underline;
+    text-decoration-thickness: 0.0625em;
+    text-underline-offset: 0.18em;
+    transition:
+      background-color var(--hover-duration) ease-out,
+      color var(--hover-duration) ease-out,
+      text-decoration-thickness var(--hover-duration) ease-out;
+
+    &:is(:hover, :focus-visible, :active) {
+      background-color: var(--tedi-alpha-white-14);
+      color: var(--general-text-white);
+      text-decoration-thickness: 0.12em;
+    }
+  }
+}

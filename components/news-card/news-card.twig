@@ -1,0 +1,23 @@
+{#
+/**
+ * @file
+ * News card.
+ */
+#}
+<article class="news-card">
+  {% if image %}
+    <div class="news-image">{{ image }}</div>
+  {% endif %}
+  <div class="news-body gap-2">
+    {% if date %}
+      <time class="tedi-text--secondary"{% if datetime %} datetime="{{ datetime }}"{% endif %}>{{ date }}</time>
+    {% endif %}
+    <h3 class="news-headline">
+      {% if url %}
+        <a class="card-link" href="{{ url }}">{{ title }}</a>
+      {% else %}
+        {{ title }}
+      {% endif %}
+    </h3>
+  </div>
+</article>

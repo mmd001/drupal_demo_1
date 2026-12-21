@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * Goal cards: one card per service category.
+ */
+#}
+{{ attach_library('demo_theme/paragraph-goal-cards') }}
+<section class="section goals" id="help" tabindex="-1" aria-labelledby="help-heading">
+  <div class="wrap">
+    {% if paragraph.field_paragraph_heading.value %}
+      <h2 class="sr-only" id="help-heading">{{ paragraph.field_paragraph_heading.value }}</h2>
+    {% endif %}
+    <ul class="grid-three goal-grid gap-3" role="list">
+      {% for card in goal_cards %}
+        <li>
+          {{ include('demo_theme:icon-card', card|merge({ variant: 'goal' }), with_context = false) }}
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="actions goal-actions flex flex-nowrap gap-3">
+      <a class="button button--primary button--pill" href="{{ path('view.services.page_1') }}">{{ 'Browse all services'|t }}</a>
+      <details id="partner-info" class="partner-info">
+        <summary class="flex align-items-center gap-2"><span>{{ 'Information for partners'|t }}</span><span class="icon material-symbols material-symbols--outlined" aria-hidden="true">arrow_forward</span></summary>
+        <p class="tedi-text--secondary">{{ 'Short placeholder text about working with partners.'|t }}</p>
+      </details>
+    </div>
+  </div>
+</section>

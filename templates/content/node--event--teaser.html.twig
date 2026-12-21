@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * Teaser for an event.
+ */
+#}
+{% set start = node.field_event_date.value %}
+{{ include('demo_theme:event-card', {
+  title: node.label,
+  url: url,
+  datetime: start ? start|date('c') : null,
+  time: start ? start|date('H:i') : null,
+  day: start ? start|date('U')|format_date('custom', 'd M') : null,
+  location: node.field_event_location.value,
+  summary: node.field_event_summary.value,
+}, with_context = false) }}

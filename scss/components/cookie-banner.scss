@@ -1,0 +1,73 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+.eu-cookie-compliance-banner {
+  padding-block: var(--tedi-dimensions-10);
+  color: var(--general-text-white);
+  background: var(--general-surface-brand-primary);
+  box-shadow: 0 var(--tedi-dimensions-03) var(--tedi-dimensions-10)
+    var(--general-effect-colors-elevation-dropdown-area-drop-shadow);
+
+  :focus-visible {
+    outline-color: var(--general-text-white);
+  }
+}
+
+#sliding-popup {
+  inset-inline: 0;
+}
+
+.eu-cookie-compliance-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tedi-dimensions-07);
+  inline-size: min(var(--content), 100% - 2 * var(--gutter));
+  max-inline-size: none;
+
+  @include bp.media-breakpoint-up(md) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--tedi-dimensions-13);
+  }
+}
+
+.eu-cookie-compliance-message {
+  float: none;
+  max-inline-size: 48rem;
+
+  h2 {
+    margin-block-end: var(--tedi-dimensions-03);
+    font-size: var(--heading-h4-size);
+    font-weight: var(--heading-h4-weight);
+    line-height: var(--heading-h4-line-height);
+  }
+
+  p {
+    display: inline;
+    font-size: var(--body-small-regular-size);
+  }
+}
+
+.eu-cookie-compliance-more-button {
+  margin-inline-start: var(--tedi-dimensions-03);
+  padding: 0;
+  border: 0;
+  font: inherit;
+  font-size: var(--body-small-regular-size);
+  color: inherit;
+  text-decoration: underline;
+  background: none;
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+.eu-cookie-compliance-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  gap: var(--tedi-dimensions-05);
+  float: none;
+  max-inline-size: none;
+}

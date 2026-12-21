@@ -1,0 +1,22 @@
+{#
+/**
+ * @file
+ * Service card.
+ */
+#}
+<div class="service-card programme-card flex flex-column tedi-text--primary">
+  {% if image %}
+    <div class="programme-image">{{ image }}</div>
+  {% endif %}
+  <div class="programme-body flex flex-column">
+    <h3>{{ title }}</h3>
+    {% if summary %}
+      <p class="tedi-text--secondary">{{ summary }}</p>
+    {% endif %}
+    {% if url %}
+      <a class="text-link card-link" href="{{ url }}">
+        <span>{{ link_text ?: 'Read more'|t }}</span><span class="icon material-symbols material-symbols--outlined" aria-hidden="true">arrow_forward</span>
+      </a>
+    {% endif %}
+  </div>
+</div>

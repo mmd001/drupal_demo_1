@@ -1,0 +1,28 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+.news {
+  .section-heading {
+    margin-block-end: var(--tedi-dimensions-14);
+  }
+
+  h2 {
+    font-size: var(--tedi-dimensions-13);
+    line-height: var(--tedi-dimensions-14);
+
+    @include bp.media-breakpoint-up(md) {
+      font-size: var(--tedi-dimensions-14);
+      line-height: var(--heading-h2-line-height);
+    }
+  }
+
+  .text-link {
+    min-block-size: var(--body-regular-line-height);
+    color: var(--link-primary-default);
+    font-weight: 400;
+    text-decoration: underline;
+
+    .icon {
+      font-size: var(--tedi-dimensions-10);
+    }
+  }
+}

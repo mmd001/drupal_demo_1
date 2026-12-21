@@ -1,0 +1,154 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+.event-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--tedi-dimensions-10);
+  min-block-size: 0;
+  padding: var(--tedi-dimensions-10);
+  border: var(--line);
+  border-radius: var(--tedi-radius-03);
+  background: var(--general-surface-primary);
+  transition:
+    background-color var(--hover-duration) ease-out,
+    border-color var(--hover-duration) ease-out;
+
+  @include bp.media-breakpoint-up(sm) {
+    min-block-size: 7.3125rem;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--tedi-dimensions-05) var(--tedi-dimensions-07);
+  }
+
+  @include bp.media-breakpoint-up(md) {
+    align-items: center;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--tedi-dimensions-13);
+  }
+
+  &:hover {
+    border-color: var(--general-border-brand);
+  }
+
+  &:has(.card-link[href]) {
+    position: relative;
+
+    &:active {
+      --hover-duration: 0ms;
+
+      border-color: var(--general-border-brand);
+      background: var(--general-surface-brand-quaternary);
+    }
+
+    &:active .event-date {
+      background: var(--general-surface-primary);
+    }
+  }
+
+  &:has(.card-link:focus-visible) {
+    outline: 0.1875rem solid var(--general-border-brand);
+    outline-offset: 0.1875rem;
+  }
+
+  .card-link {
+    color: var(--link-primary-default);
+    text-decoration: underline;
+    transition: color var(--hover-duration) ease-out;
+  }
+
+  &:is(:hover, :active) .card-link {
+    color: var(--link-primary-hover);
+  }
+
+  &:has(.card-link[href]):hover h3 {
+    color: var(--link-primary-hover);
+  }
+
+  &:has(.card-link[href]):active h3 {
+    color: var(--link-primary-active);
+  }
+
+  h3 {
+    font-size: var(--heading-h5-size);
+    line-height: var(--heading-h5-line-height);
+    transition: color var(--hover-duration) ease-out;
+
+    @include bp.media-breakpoint-up(md) {
+      line-height: var(--heading-h4-line-height);
+      font-size: var(--heading-h4-size);
+    }
+  }
+
+  > .text-link {
+    grid-column: 1;
+    justify-self: start;
+
+    @include bp.media-breakpoint-up(sm) {
+      grid-column: 2;
+      justify-self: unset;
+    }
+
+    @include bp.media-breakpoint-up(md) {
+      grid-column: unset;
+    }
+  }
+}
+
+.event-date {
+  display: grid;
+  place-content: center;
+  min-inline-size: 4.25rem;
+  min-block-size: 4.25rem;
+  padding: var(--tedi-dimensions-05);
+  border-radius: var(--tedi-radius-03);
+  background: var(--general-surface-brand-quaternary);
+  font-size: var(--body-small-regular-size);
+  line-height: var(--body-small-regular-line-height);
+  text-align: center;
+  grid-row: auto;
+  justify-self: start;
+
+  @include bp.media-breakpoint-up(sm) {
+    min-inline-size: 5.125rem;
+    grid-row: span 2;
+    min-block-size: 5.125rem;
+    justify-self: unset;
+  }
+
+  @include bp.media-breakpoint-up(md) {
+    grid-row: unset;
+  }
+
+  strong {
+    font-size: var(--body-regular-size);
+    line-height: var(--body-regular-line-height);
+    font-weight: 400;
+
+    @include bp.media-breakpoint-up(sm) {
+      font-weight: var(--body-bold-weight);
+      font-size: var(--heading-h5-size);
+      line-height: var(--heading-h5-line-height);
+    }
+  }
+}
+
+.event-body {
+  display: grid;
+}
+
+.event-location {
+  margin-block-end: var(--tedi-dimensions-03);
+  font-size: var(--body-small-regular-size);
+  line-height: var(--body-small-regular-line-height);
+
+  img {
+    flex: none;
+    margin-block-start: var(--tedi-dimensions-02);
+  }
+
+  .icon {
+    flex: none;
+    margin-block-start: var(--tedi-dimensions-02);
+    font-size: 1rem;
+  }
+}

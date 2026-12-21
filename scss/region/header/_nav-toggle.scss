@@ -1,0 +1,47 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+// Burger button, mobile only (hidden from lg, so no desktop resets inside)
+.nav-toggle {
+  display: none;
+
+  &:focus-visible {
+    outline-color: var(--general-text-white);
+    outline-offset: calc(-1 * var(--tedi-dimensions-03));
+  }
+
+  &:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--tedi-dimensions-02);
+    min-inline-size: var(--tedi-dimensions-19);
+    min-block-size: var(--tedi-dimensions-19);
+    padding: var(--tedi-dimensions-03);
+    border: 0;
+    font-size: var(--body-small-regular-size);
+    line-height: var(--body-small-regular-line-height);
+    color: var(--general-text-white);
+    background: var(--general-surface-brand-primary);
+    transition: background-color var(--hover-duration) ease-out;
+
+    @include bp.media-breakpoint-up(lg) {
+      display: none;
+    }
+  }
+
+  &[aria-expanded="true"] > span:last-child {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  &[aria-expanded="false"] .icon:nth-child(2),
+  &[aria-expanded="true"] .icon:first-child {
+    display: none;
+  }
+
+  &:hover,
+  &[aria-expanded="true"] {
+    background: var(--link-primary-active);
+  }
+}

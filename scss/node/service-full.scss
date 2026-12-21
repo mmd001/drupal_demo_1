@@ -1,0 +1,164 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+@use "../helper/mixin";
+
+// Service page
+.service-detail {
+  --gutter: var(--tedi-dimensions-10);
+
+  @include bp.media-breakpoint-up(sm) {
+    --gutter: unset;
+  }
+}
+
+.detail-tabs {
+  background: var(--general-surface-brand-primary);
+
+  ul {
+    padding-inline: var(--tedi-dimensions-10);
+    inline-size: 100%;
+
+    @include mixin.scroll-fade;
+
+    @include bp.media-breakpoint-up(sm) {
+      padding-inline: unset;
+      inline-size: min(var(--content), 100% - 2 * var(--gutter));
+    }
+  }
+
+  li {
+    min-block-size: var(--tedi-dimensions-18);
+    padding-inline: var(--tedi-dimensions-10);
+    border-block-start: var(--tedi-borders-03) solid transparent;
+    color: var(--general-text-white);
+    transition:
+      background-color var(--hover-duration) ease-out,
+      color var(--hover-duration) ease-out;
+
+    @include bp.media-breakpoint-up(sm) {
+      min-block-size: var(--tedi-dimensions-19);
+    }
+
+    &[aria-current] {
+      border-color: var(--general-border-brand);
+      background: var(--general-surface-primary);
+      color: var(--general-text-brand);
+      font-weight: var(--body-bold-weight);
+    }
+
+    &:not([aria-current]):hover {
+      background-color: var(--link-primary-active);
+      color: var(--general-text-white);
+    }
+  }
+}
+
+.detail-article {
+  display: grid;
+  gap: var(--tedi-dimensions-14);
+  padding-block: var(--tedi-dimensions-18);
+
+  @include bp.media-breakpoint-up(sm) {
+    padding-block: var(--space-section);
+  }
+
+  h2 {
+    font-weight: var(--body-bold-weight);
+    font-size: var(--tedi-dimensions-13);
+    line-height: var(--tedi-line-height-05);
+
+    @include bp.media-breakpoint-up(sm) {
+      font-size: var(--tedi-dimensions-14);
+      line-height: var(--heading-h2-line-height);
+    }
+  }
+
+  h3 {
+    margin: 0;
+    font-size: var(--heading-h3-size);
+    line-height: var(--heading-h3-line-height);
+    font-weight: var(--body-bold-weight);
+    margin-block-end: var(--tedi-dimensions-07);
+  }
+
+  h4 {
+    margin-block-end: var(--tedi-dimensions-07) !important;
+  }
+
+  ul {
+    margin-block: var(--tedi-dimensions-03) var(--tedi-dimensions-07);
+
+    @include bp.media-breakpoint-up(md) {
+      margin-block: var(--tedi-dimensions-10) var(--tedi-dimensions-13);
+    }
+  }
+
+  a[aria-disabled="true"] {
+    color: var(--link-primary-default);
+    text-decoration: underline;
+  }
+
+  p {
+    &:not(:last-child) {
+      margin-block-end: var(--tedi-dimensions-13);
+
+      @include bp.media-breakpoint-up(md) {
+        margin-block-end: var(--tedi-dimensions-10);
+      }
+    }
+  }
+}
+
+.detail-funding {
+  display: grid;
+  padding-block-end: var(--tedi-dimensions-13);
+  border-block-end: var(--line);
+
+  @include bp.media-breakpoint-up(sm) {
+    padding-block-end: var(--tedi-dimensions-18);
+  }
+
+  img {
+    inline-size: 100%;
+
+    @include bp.media-breakpoint-up(sm) {
+      inline-size: min(100%, 18rem);
+    }
+  }
+}
+
+.detail-intro,
+.detail-topic {
+  display: grid;
+  justify-items: start;
+}
+
+// list item that is just a link gets an arrow.
+// On the li (not the a) so it isn't underlined, inline so it sticks to the last word.
+.detail-intro li:has(> a:only-child)::after {
+  content: "arrow_forward" / "";
+  margin-inline-start: var(--tedi-dimensions-03);
+  color: var(--link-primary-default);
+  font-family: "Material Symbols Outlined", sans-serif;
+  font-feature-settings: "liga";
+  line-height: 1;
+  vertical-align: middle;
+  transition: color var(--hover-duration) ease-out;
+}
+
+.detail-intro li:has(> a:only-child:hover)::after {
+  color: var(--link-primary-hover);
+}
+
+.detail-topic {
+  h4 {
+    margin: 0;
+    font-size: var(--body-regular-size);
+    line-height: var(--body-regular-line-height);
+    font-weight: var(--body-bold-weight);
+  }
+}
+
+.detail-funding-note {
+  padding-block-start: var(--tedi-dimensions-13);
+  border-block-start: var(--line);
+}

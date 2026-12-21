@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * Basic page, full view. The front page is a basic page too.
+ */
+#}
+<article{{ attributes }}>
+  {% if content.field_page_components %}
+    {{ content.field_page_components }}
+  {% endif %}
+  {% if content.body %}
+    <div class="wrap section">
+      {{ content.body }}
+    </div>
+  {% endif %}
+</article>

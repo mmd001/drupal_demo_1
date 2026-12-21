@@ -1,0 +1,12 @@
+{#
+/**
+ * @file
+ * Logo link.
+ */
+#}
+{{ attach_library('demo_theme/block-system-branding') }}
+{% if site_logo %}
+  <a class="brand align-items-center" href="{{ path('<front>') }}" rel="home" aria-label="{{ site_name }} – {{ 'Home'|t }}">
+    <img src="{{ site_logo }}" width="540" height="102" alt="{{ site_name }}">
+  </a>
+{% endif %}

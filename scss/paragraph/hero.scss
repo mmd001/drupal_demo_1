@@ -1,0 +1,167 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+// Front page hero + the .homepage-intro wrapper around hero and goal cards
+.homepage-intro {
+  --hero-height: clamp(30rem, 40vw, 36rem);
+  --goal-overlap: 0px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(
+    to bottom,
+    var(--link-primary-active) var(--hero-background-end),
+    var(--general-surface-brand-quaternary) var(--hero-background-end)
+  );
+
+  --hero-background-end: var(--hero-artwork-end, var(--hero-artwork-height));
+  --hero-artwork-height: clamp(38.375rem, calc(100vw * 614 / 390), 56rem);
+
+  @include bp.media-breakpoint-up(sm) {
+    --hero-background-end: unset;
+    --hero-artwork-height: unset;
+
+    background: var(--general-surface-brand-primary);
+  }
+
+  @include bp.media-breakpoint-up(lg) {
+    --goal-overlap: 7.5rem;
+  }
+}
+
+.hero-artwork {
+  grid-area: 1 / 1 / 2 / 2;
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: var(--hero-artwork-end, var(--hero-artwork-height));
+  z-index: -1;
+  grid-row-end: 3;
+  overflow: clip;
+
+  @include bp.media-breakpoint-up(sm) {
+    block-size: 100%;
+    overflow: unset;
+  }
+
+  @include bp.media-breakpoint-up(lg) {
+    grid-row-end: 2;
+  }
+
+  img {
+    inline-size: calc(100% + var(--tedi-dimensions-03));
+    block-size: max(100%, var(--hero-artwork-height));
+    object-fit: cover;
+    object-position: center;
+
+    @include bp.media-breakpoint-up(sm) {
+      block-size: 100%;
+      inline-size: 100%;
+      object-position: 35% center;
+    }
+
+    @include bp.media-breakpoint-up(lg) {
+      object-position: unset;
+    }
+  }
+}
+
+.hero {
+  grid-row: 1;
+  min-block-size: 0;
+  padding-block: var(--tedi-dimensions-18);
+
+  @include bp.media-breakpoint-up(sm) {
+    padding-block: var(--tedi-dimensions-18) var(--tedi-dimensions-23);
+  }
+
+  @include bp.media-breakpoint-up(lg) {
+    min-block-size: var(--hero-height);
+    padding-block: clamp(var(--tedi-dimensions-22), 8.333vw, 7.5rem)
+      calc(var(--goal-overlap) + var(--tedi-dimensions-13));
+  }
+
+  h1 {
+    font-size: var(--tedi-dimensions-14);
+    line-height: 2.25rem;
+
+    @include bp.media-breakpoint-up(lg) {
+      line-height: var(--tedi-dimensions-19);
+      font-size: var(--tedi-dimensions-18);
+    }
+  }
+
+  p {
+    margin-block: var(--tedi-dimensions-10) var(--tedi-dimensions-14);
+
+    @include bp.media-breakpoint-up(lg) {
+      margin-block: var(--tedi-dimensions-13) var(--tedi-dimensions-18);
+    }
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+
+    @include bp.media-breakpoint-up(lg) {
+      flex-direction: unset;
+
+      // back to .actions
+      align-items: center;
+    }
+  }
+
+  .button--primary:is([href], summary) {
+    background: var(--button-main-secondary-background-default);
+    border-color: var(--button-main-secondary-background-default);
+    color: var(--button-main-secondary-text-default);
+
+    &:hover {
+      background: var(--button-main-secondary-background-hover);
+      color: var(--button-main-secondary-text-default);
+    }
+
+    &:active {
+      background: var(--button-main-secondary-background-active);
+    }
+  }
+
+  .button--secondary {
+    background: var(--button-main-secondary-inverted-background-default);
+    border-color: var(--button-main-secondary-inverted-border-default);
+    color: var(--button-main-secondary-inverted-text-default);
+
+    &:is(:hover, :active) {
+      color: var(--button-main-secondary-inverted-text-default);
+    }
+
+    &:hover {
+      background: var(--button-main-secondary-inverted-background-hover);
+      border-color: var(--button-main-secondary-inverted-border-hover);
+    }
+
+    &:active {
+      background: var(--button-main-secondary-inverted-background-active);
+      border-color: var(--button-main-secondary-inverted-border-active);
+    }
+  }
+
+  :focus-visible {
+    outline-color: var(--general-text-white);
+    box-shadow: 0 0 0 calc(var(--tedi-dimensions-03) + 4px)
+      var(--link-primary-active);
+  }
+}
+
+.hero-body {
+  max-inline-size: none;
+
+  @include bp.media-breakpoint-up(sm) {
+    max-inline-size: 35rem;
+  }
+
+  @include bp.media-breakpoint-up(lg) {
+    max-inline-size: min(46%, 35rem);
+  }
+}

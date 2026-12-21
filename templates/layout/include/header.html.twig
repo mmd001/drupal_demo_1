@@ -1,0 +1,68 @@
+{#
+/**
+ * @file
+ * Site header, included from page.html.twig.
+ */
+#}
+{{ attach_library('demo_theme/region-header') }}
+<header class="site-header" data-reveal-actions>
+  <div class="wrap header-main align-items-center">
+    <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" hidden>
+      <span class="icon material-symbols material-symbols--outlined" aria-hidden="true">menu</span>
+      <span class="icon material-symbols material-symbols--outlined" aria-hidden="true">close</span>
+      <span>{{ 'Menu'|t }}</span>
+    </button>
+
+    {% if page.header %}{{ page.header }}{% endif %}
+
+    {% if page.top %}
+      <nav class="languages header-languages" aria-label="{{ 'Language'|t }}">{{ page.top }}</nav>
+      {# mobile only: account + language dropdowns #}
+      {% if page.top.demo_theme_account_menu %}
+        <details class="header-picker account-picker">
+          <summary>
+            <span class="icon material-symbols material-symbols--outlined" aria-hidden="true">person</span>
+            <span class="sr-only">{{ 'My account'|t }}</span>
+          </summary>
+          <div class="header-picker-panel">{{ page.top.demo_theme_account_menu }}</div>
+        </details>
+      {% endif %}
+      <details class="header-picker language-picker">
+        <summary>
+          <span>{{ current_language.code }}<span class="sr-only"> – {{ current_language.name }}</span></span>
+          <span class="icon material-symbols material-symbols--outlined" aria-hidden="true">expand_more</span>
+        </summary>
+        <nav class="languages header-picker-panel" aria-label="{{ 'Language'|t }}">{{ page.top.demo_theme_language }}</nav>
+      </details>
+    {% endif %}
+
+    <div class="header-actions align-items-center gap-3">
+      <a class="button button--secondary button--pill" href="https://example.com/" target="_blank" rel="noopener noreferrer" aria-label="{{ 'Self-service (opens in a new tab)'|t }}">{{ 'Self-service'|t }}<span class="icon material-symbols material-symbols--outlined" aria-hidden="true">arrow_outward</span></a>
+      <a class="button button--primary button--pill" href="#consultation">{{ 'Consultation'|t }}</a>
+    </div>
+  </div>
+
+  <div class="nav-scrim" aria-hidden="true"></div>
+
+  <div id="primary-navigation" class="header-nav tedi-text--white">
+    <div class="wrap header-nav-inner align-items-start justify-content-between">
+      {% if page.primary_menu %}
+        <nav class="primary-nav" aria-label="{{ 'Primary navigation'|t }}">{{ page.primary_menu }}</nav>
+      {% endif %}
+      <details class="search" hidden>
+        <summary class="flex align-items-center gap-2 tedi-text--white" aria-label="{{ 'Search'|t }}"><span class="icon material-symbols material-symbols--outlined" aria-hidden="true">search</span><span>{{ 'Search'|t }}</span></summary>
+        <form class="search-panel tedi-text--primary" role="search" action="#main" data-results="{{ 'Search results'|t }}" data-empty="{{ 'No results found.'|t }}">
+          <div class="form-row flex align-items-end">
+            <div class="field">
+              <label class="block" for="site-query">{{ 'Search the site'|t }}</label>
+              <input id="site-query" type="search" required>
+            </div>
+            <button class="button button--primary search-submit" type="submit" aria-label="{{ 'Search'|t }}"><span class="icon material-symbols material-symbols--outlined" aria-hidden="true">search</span><span class="search-submit-text">{{ 'Search'|t }}</span></button>
+          </div>
+          <p class="feedback tedi-text--small tedi-text--secondary" role="status"></p>
+          <ul class="search-results"></ul>
+        </form>
+      </details>
+    </div>
+  </div>
+</header>

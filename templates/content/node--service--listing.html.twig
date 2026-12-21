@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * Service, "listing" view mode. Rendered with icon-card (listing).
+ */
+#}
+{{ include('demo_theme:icon-card', {
+  variant: 'listing',
+  id: 'service-' ~ node.id,
+  title: node.label,
+  url: url,
+  description: node.field_service_summary.value,
+  category: service_goal,
+  category_label: service_category_label,
+  icon: service_symbol,
+}, with_context = false) }}

@@ -1,0 +1,11 @@
+// TEDI vars overridden for this theme
+:root {
+  --footer-background: #252939;
+  --button-main-disabled-general-background: #000;
+  --button-main-disabled-general-border: #000;
+  --button-main-disabled-general-text: var(--general-text-white);
+  --general-effect-colors-elevation-dropdown-area-drop-shadow: rgb(
+    21 25 38 / 15%
+  );
+  --general-effect-colors-elevation-general-secondary: rgb(21 25 38 / 12%);
+}

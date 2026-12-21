@@ -1,0 +1,157 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+.service-card {
+  align-items: flex-start;
+  padding: var(--tedi-dimensions-13);
+  gap: var(--tedi-dimensions-07);
+  border: var(--line);
+  border-radius: var(--card-radius-rounded);
+  background: var(--general-surface-primary);
+
+  .text-link {
+    margin-block-start: auto;
+  }
+}
+
+.programme-card {
+  align-items: stretch;
+  block-size: 100%;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  border: var(--line);
+  border-radius: var(--tedi-radius-03);
+  background: var(--general-surface-primary);
+  text-decoration: none;
+  transition:
+    background-color var(--hover-duration) ease-out,
+    border-color var(--hover-duration) ease-out;
+
+  h3 {
+    transition: color var(--hover-duration) ease-out;
+  }
+
+  &:has(.card-link[href]):hover h3 {
+    color: var(--link-primary-hover);
+  }
+
+  &:has(.card-link[href]):active h3 {
+    color: var(--link-primary-active);
+  }
+
+  &:has(.card-link[href]) {
+    position: relative;
+
+    &:is(:hover, :active) .programme-image img {
+      transform: scale(var(--hover-scale));
+    }
+
+    &:active h3 {
+      text-decoration: underline;
+      text-underline-offset: 0.14em;
+    }
+
+    &:active {
+      --hover-duration: 0ms;
+
+      background: var(--general-surface-brand-quaternary);
+    }
+  }
+
+  &:has(.card-link:focus-visible) {
+    outline: 0.1875rem solid var(--general-border-brand);
+    outline-offset: 0.1875rem;
+  }
+
+  &:hover,
+  &:has(.card-link[href]):active {
+    border-color: var(--general-border-brand);
+  }
+
+  &:is(:hover, :active) .text-link,
+  .text-link[href]:active {
+    color: var(--link-primary-hover);
+  }
+}
+
+.programme-image {
+  overflow: hidden;
+  width: 100%;
+  height: 11rem;
+
+  div {
+    width: inherit;
+    height: inherit;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    transition: transform var(--hover-duration) ease-out;
+  }
+
+  .programme-card--onboarding & {
+    object-position: center 50%;
+  }
+
+  .programme-card--advice & {
+    object-position: center 16%;
+  }
+}
+
+.programme-body {
+  flex: 1;
+  background: var(--general-surface-primary);
+  gap: 0;
+  padding: var(--tedi-dimensions-10);
+
+  @include bp.media-breakpoint-up(sm) {
+    gap: var(--tedi-dimensions-07);
+  }
+
+  @include bp.media-breakpoint-up(md) {
+    padding: var(--tedi-dimensions-13);
+  }
+
+  h3 {
+    font-size: var(--heading-h4-size);
+    line-height: var(--heading-h4-line-height);
+    margin-block-end: var(--tedi-dimensions-03);
+
+    @include bp.media-breakpoint-up(sm) {
+      margin-block-end: unset;
+      font-size: var(--heading-h5-size);
+      line-height: var(--heading-h5-line-height);
+    }
+
+    @include bp.media-breakpoint-up(md) {
+      font-size: var(--tedi-dimensions-13);
+      line-height: var(--tedi-dimensions-14);
+    }
+  }
+
+  .text-link {
+    margin-block-start: auto;
+    padding-block-start: 0;
+    transition: color var(--hover-duration) ease-out;
+
+    @include bp.media-breakpoint-up(sm) {
+      padding-block-start: var(--tedi-dimensions-03);
+    }
+
+    > span:first-child {
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
+  }
+
+  p:has(+ .text-link) {
+    margin-block-end: var(--tedi-dimensions-10);
+
+    @include bp.media-breakpoint-up(sm) {
+      margin-block-end: unset;
+    }
+  }
+}

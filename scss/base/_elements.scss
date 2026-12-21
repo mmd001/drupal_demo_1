@@ -1,0 +1,91 @@
+// Reset
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  background: var(--general-surface-primary);
+}
+
+// Sticky footer: main takes the free space on short pages.
+// border-box keeps the admin toolbar padding inside 100dvh.
+body {
+  display: flex;
+  flex-direction: column;
+  block-size: auto;
+  min-block-size: 100dvh;
+}
+
+.dialog-off-canvas-main-canvas {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+select {
+  color: inherit;
+  font: inherit;
+}
+
+button,
+summary {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+address {
+  font-style: normal;
+}
+
+summary {
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+:focus-visible {
+  outline: var(--general-border-width-selected) solid
+    var(--general-border-brand);
+  outline-offset: var(--tedi-dimensions-03);
+
+  @media (forced-colors: active) {
+    outline-color: Highlight;
+  }
+}

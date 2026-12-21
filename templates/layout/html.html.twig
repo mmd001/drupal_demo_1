@@ -1,0 +1,25 @@
+{#
+/**
+ * @file
+ * html.html.twig override.
+ *
+ * Core's skip link is dropped, page.html.twig has our own .skip-link.
+ *
+ * @see \Drupal\Core\Theme\ThemePreprocess::preprocessHtml()
+ */
+#}
+<!DOCTYPE html>
+<html{{ html_attributes }}>
+  <head>
+    <head-placeholder token="{{ placeholder_token }}">
+    <title>{{ head_title|safe_join(' | ') }}</title>
+    <css-placeholder token="{{ placeholder_token }}">
+    <js-placeholder token="{{ placeholder_token }}">
+  </head>
+  <body{{ attributes }}>
+    {{ page_top }}
+    {{ page }}
+    {{ page_bottom }}
+    <js-bottom-placeholder token="{{ placeholder_token }}">
+  </body>
+</html>

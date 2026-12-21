@@ -1,0 +1,9 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+.homepage {
+  --gutter: var(--tedi-dimensions-10);
+
+  @include bp.media-breakpoint-up(sm) {
+    --gutter: unset;
+  }
+}

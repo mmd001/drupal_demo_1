@@ -1,0 +1,68 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+.header-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-column: 1 / -1;
+  padding: var(--tedi-dimensions-07) var(--tedi-dimensions-10);
+  border-block-start: var(--line);
+  background: var(--general-surface-primary);
+
+  @include bp.media-breakpoint-up(lg) {
+    display: flex;
+    grid-template-columns: unset;
+    grid-column: unset;
+    padding: 0 0 0 var(--tedi-dimensions-13);
+    border-block-start: unset;
+    border-inline-start: var(--line);
+    background: unset;
+  }
+
+  .button {
+    position: relative;
+
+    @include bp.media-breakpoint-up(lg) {
+      position: unset;
+    }
+
+    // bigger tap area
+    &[href]::after {
+      position: absolute;
+      content: "";
+      inset: calc(-1 * var(--tedi-dimensions-07) / 2) 0;
+
+      @include bp.media-breakpoint-up(lg) {
+        position: unset;
+        content: unset;
+        inset: unset;
+      }
+    }
+  }
+
+  .site-header[data-reveal-actions] & {
+    position: absolute;
+    box-shadow: var(--mobile-header-shadow);
+    inset: 100% 0 auto;
+
+    @include bp.media-breakpoint-up(lg) {
+      position: unset;
+      box-shadow: unset;
+      inset: unset;
+    }
+  }
+
+  .site-header[data-reveal-actions]:not(.past-hero) & {
+    display: none;
+
+    @include bp.media-breakpoint-up(lg) {
+      display: flex;
+    }
+  }
+
+  :lang(ru) & {
+    // very narrow phones
+    @media (width <= 27.5rem) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

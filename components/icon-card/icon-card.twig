@@ -1,0 +1,37 @@
+{#
+/**
+ * @file
+ * Icon card. The title is the link, the whole card is clickable.
+ *
+ * The <li> around it comes from the list template.
+ * listing variant adds the category label, the arrow and the filter data.
+ */
+#}
+{% set listing = variant == 'listing' %}
+{% set attributes = create_attribute({
+  class: ['icon-card', 'icon-card--' ~ (variant ?: 'goal'), 'flex', 'flex-column', 'align-items-start', 'tedi-text--primary'],
+}) %}
+{% if listing %}
+  {% set attributes = attributes.setAttribute('id', id).setAttribute('data-category', category).setAttribute('tabindex', '-1') %}
+{% endif %}
+<div{{ attributes }}>
+  <span class="icon-card-symbol" aria-hidden="true"><span class="icon material-symbols material-symbols--outlined tedi-text--brand">{{ icon ?: 'apps' }}</span></span>
+  <div class="icon-card-body">
+    {% if category_label %}
+      <p class="category tedi-text--brand text-bold">{{ category_label }}</p>
+    {% endif %}
+    <h3>
+      {% if url %}
+        <a class="card-link" href="{{ url }}">{{ title }}</a>
+      {% else %}
+        {{ title }}
+      {% endif %}
+    </h3>
+    {% if description %}
+      <p class="tedi-text--secondary">{{ description }}</p>
+    {% endif %}
+  </div>
+  {% if listing %}
+    <span class="icon-card-arrow align-self-end" aria-hidden="true"><span class="icon material-symbols material-symbols--outlined">arrow_forward</span></span>
+  {% endif %}
+</div>

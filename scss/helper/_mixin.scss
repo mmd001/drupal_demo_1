@@ -1,0 +1,48 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+// Cut text after $lines lines and end it with "…"
+@mixin truncate-lines($lines) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lines;
+  line-clamp: $lines;
+  overflow: hidden;
+}
+
+// One scrollable row, the edge fades where there's more to scroll.
+// From xxl (1400px) it just wraps, no scroll and no fade.
+// Needs data-scroll-fade on the element, js/demo-theme.js sets the fade attributes.
+@mixin scroll-fade($size: var(--tedi-dimensions-16)) {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+
+  > * {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  &[data-fade-start] {
+    --fade-start: #{$size};
+  }
+
+  &[data-fade-end] {
+    --fade-end: #{$size};
+  }
+
+  &:is([data-fade-start], [data-fade-end]) {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--fade-start, 0),
+      #000 calc(100% - var(--fade-end, 0px)),
+      transparent
+    );
+  }
+
+  @include bp.media-breakpoint-up(xxl) {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}

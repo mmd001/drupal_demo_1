@@ -1,0 +1,143 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+.icon-card {
+  block-size: 100%;
+  border: var(--line);
+  border-radius: var(--tedi-radius-03);
+  background: var(--general-surface-primary);
+  text-decoration: none;
+
+  &:has(.card-link[href]) {
+    position: relative;
+    transition:
+      background-color var(--hover-duration) ease-out,
+      border-color var(--hover-duration) ease-out;
+
+    &:is(:hover, :active) {
+      border-color: var(--general-border-brand);
+    }
+
+    &:active {
+      --hover-duration: 0ms;
+
+      background: var(--general-surface-brand-quaternary);
+    }
+
+    &:active h3 {
+      text-decoration: underline;
+      text-underline-offset: 0.14em;
+    }
+
+    &:active .icon-card-symbol {
+      background: var(--general-surface-primary);
+    }
+  }
+
+  &:has(.card-link:focus-visible) {
+    outline: 0.1875rem solid var(--general-border-brand);
+    outline-offset: 0.1875rem;
+  }
+
+  .card-link[href] {
+    transition: color var(--hover-duration) ease-out;
+  }
+
+  &:hover .card-link[href] {
+    color: var(--link-primary-hover);
+  }
+
+  &:active .card-link[href] {
+    color: var(--link-primary-active);
+  }
+}
+
+.icon-card-symbol {
+  display: grid;
+  place-items: center;
+  inline-size: var(--tedi-dimensions-19);
+  block-size: var(--tedi-dimensions-19);
+  flex: none;
+  border-radius: var(--tedi-dimensions-07);
+  background: var(--general-surface-brand-quaternary);
+  transition: background-color var(--hover-duration) ease-out;
+
+  .icon {
+    font-size: var(--tedi-dimensions-14);
+  }
+}
+
+// front page categories
+.icon-card--goal {
+  padding: var(--tedi-dimensions-10);
+  line-height: var(--body-small-regular-line-height);
+  font-size: var(--body-small-regular-size);
+
+  @include bp.media-breakpoint-up(sm) {
+    line-height: unset;
+    font-size: unset;
+  }
+
+  @include bp.media-breakpoint-up(md) {
+    padding: var(--tedi-dimensions-13);
+  }
+
+  h3 {
+    font-size: var(--heading-h5-size);
+    line-height: var(--heading-h5-line-height);
+  }
+
+  .icon-card-body {
+    margin-block-start: var(--tedi-dimensions-10);
+    gap: var(--tedi-dimensions-03);
+
+    @include bp.media-breakpoint-up(sm) {
+      gap: var(--tedi-dimensions-05);
+    }
+  }
+}
+
+// /services
+.icon-card--listing {
+  min-block-size: 0;
+  padding: var(--tedi-dimensions-10);
+  scroll-margin-block-start: var(--tedi-dimensions-05);
+
+  @include bp.media-breakpoint-up(sm) {
+    min-block-size: 19.25rem;
+  }
+
+  .category {
+    font-size: var(--body-small-regular-size);
+  }
+
+  .icon-card-body {
+    margin-block-start: var(--tedi-dimensions-13);
+  }
+
+  h3 {
+    font-size: var(--tedi-dimensions-13);
+    line-height: var(--tedi-dimensions-14);
+  }
+
+  .icon-card-arrow {
+    display: grid;
+    place-items: center;
+    margin-block-start: auto;
+    inline-size: var(--tedi-dimensions-16);
+    block-size: calc(var(--tedi-dimensions-16) + var(--tedi-dimensions-02));
+    color: var(--general-text-brand);
+
+    @include bp.media-breakpoint-up(sm) {
+      block-size: var(--tedi-dimensions-16);
+    }
+
+    .icon {
+      font-size: var(--tedi-dimensions-10);
+    }
+  }
+}
+
+.icon-card-body {
+  display: grid;
+  gap: var(--tedi-dimensions-05);
+}

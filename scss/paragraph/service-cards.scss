@@ -1,0 +1,58 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+// Popular services
+.popular-services {
+  padding-block: var(--tedi-dimensions-18);
+
+  @include bp.media-breakpoint-up(sm) {
+    padding-block: var(--space-section);
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    margin-block-end: var(--tedi-dimensions-13);
+    gap: 0.625rem;
+    flex-direction: column;
+
+    @include bp.media-breakpoint-up(sm) {
+      gap: var(--tedi-dimensions-05) var(--space-grid);
+      margin-block-end: var(--tedi-dimensions-14);
+      flex-direction: unset;
+      align-items: center;
+    }
+  }
+
+  h2 {
+    font-size: var(--tedi-dimensions-13);
+    line-height: 1.75rem;
+
+    @include bp.media-breakpoint-up(sm) {
+      line-height: var(--tedi-dimensions-14);
+    }
+
+    @include bp.media-breakpoint-up(md) {
+      font-size: var(--tedi-dimensions-14);
+      line-height: var(--heading-h2-line-height);
+    }
+  }
+
+  .text-link {
+    min-block-size: var(--body-regular-line-height);
+    color: var(--link-primary-default);
+    font-weight: 400;
+  }
+
+  a.text-link[href]:is(:hover, :active) {
+    color: var(--link-primary-hover);
+  }
+
+  .text-link .icon {
+    font-size: var(--tedi-dimensions-10);
+  }
+
+  .section-heading .text-link {
+    @include bp.media-breakpoint-down(sm) {
+      text-decoration: underline;
+    }
+  }
+}

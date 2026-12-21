@@ -1,0 +1,13 @@
+{#
+/**
+ * @file
+ * Teaser for a news item.
+ */
+#}
+{{ include('demo_theme:news-card', {
+  title: node.label,
+  url: url,
+  date: node.field_news_date.value ? node.field_news_date.value|date('U')|format_date('custom', 'j F Y') : null,
+  datetime: node.field_news_date.value ? node.field_news_date.value|date('Y-m-d') : null,
+  image: node.field_news_image.isEmpty ? null : content.field_news_image,
+}, with_context = false) }}

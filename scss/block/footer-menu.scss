@@ -1,0 +1,56 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+.footer-grid {
+  // Footer menu columns
+  li > a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--body-regular-line-height);
+    font-weight: 400;
+    text-align: start;
+    text-decoration: underline;
+
+    @include bp.media-breakpoint-up(sm) {
+      min-block-size: var(--tedi-dimensions-14);
+    }
+  }
+
+  h2 {
+    margin-block-end: var(--tedi-dimensions-05);
+
+    @include bp.media-breakpoint-up(sm) {
+      margin-block-end: unset;
+    }
+  }
+
+  ul {
+    gap: var(--tedi-dimensions-05);
+    display: grid;
+
+    @include bp.media-breakpoint-up(sm) {
+      gap: unset;
+      display: block;
+    }
+  }
+}
+
+.footer a.social-link {
+  color: var(--general-text-white);
+  transition: color var(--hover-duration) ease-out;
+
+  &--facebook:is(:hover, :focus-visible) {
+    color: var(--color-facebook);
+  }
+
+  &--youtube:is(:hover, :focus-visible) {
+    color: var(--color-youtube);
+  }
+}
+
+.social-icon {
+  display: block;
+  inline-size: 2rem;
+  block-size: 2rem;
+  background: currentcolor;
+  mask: var(--icon) center / contain no-repeat;
+}

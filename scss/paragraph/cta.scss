@@ -1,0 +1,122 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+// Consultation block: photo with the booking panel on top of it.
+// Used on /services as well.
+.consultation-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--tedi-dimensions-10);
+  align-items: start;
+
+  @include bp.media-breakpoint-up(md) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.consultation-photo {
+  grid-area: auto;
+  inline-size: 100%;
+  aspect-ratio: 795 / 486;
+  margin-block-start: 0;
+  object-fit: cover;
+  object-position: center 28%;
+  border-radius: var(--tedi-radius-03);
+
+  @include bp.media-breakpoint-up(md) {
+    margin-block-start: var(--tedi-dimensions-16);
+    grid-area: 1 / 1 / 2 / 9;
+  }
+}
+
+.consultation-panel {
+  grid-area: auto;
+  position: relative;
+  display: grid;
+  gap: var(--tedi-dimensions-07);
+  padding: var(--tedi-dimensions-10);
+  background: var(--general-surface-brand-primary);
+  border-radius: var(--tedi-radius-03);
+  margin: calc(-1 * var(--tedi-dimensions-13)) var(--tedi-dimensions-07) 0;
+
+  @include bp.media-breakpoint-up(md) {
+    grid-area: 1 / 7 / 2 / -1;
+    margin: unset;
+    padding: var(--tedi-dimensions-14);
+  }
+
+  h2 {
+    font-size: var(--tedi-dimensions-14);
+  }
+
+  .actions {
+    margin-block-start: var(--tedi-dimensions-13);
+
+    @include bp.media-breakpoint-up(md) {
+      margin-block-start: calc(
+        var(--tedi-dimensions-18) - var(--tedi-dimensions-07)
+      );
+    }
+  }
+
+  :focus-visible {
+    outline-color: var(--general-text-white);
+  }
+
+  .text-link[href] {
+    min-block-size: var(--tedi-dimensions-16);
+    color: var(--general-text-white);
+    font-weight: 400;
+  }
+
+  .text-link .icon {
+    font-size: var(--tedi-dimensions-10);
+  }
+}
+
+.consultation {
+  h2 {
+    @include bp.media-breakpoint-down(md) {
+      font-size: var(--tedi-dimensions-13);
+      line-height: var(--tedi-dimensions-14);
+    }
+  }
+
+  // white button, hero.scss has the same one
+  .button--primary:is([href], summary) {
+    background: var(--button-main-secondary-background-default);
+    border-color: var(--button-main-secondary-background-default);
+    color: var(--button-main-secondary-text-default);
+
+    &:hover {
+      background: var(--button-main-secondary-background-hover);
+      color: var(--button-main-secondary-text-default);
+    }
+
+    &:active {
+      background: var(--button-main-secondary-background-active);
+    }
+  }
+}
+
+.consultation-booking {
+  flex: none;
+  max-inline-size: 100%;
+
+  summary {
+    inline-size: fit-content;
+    max-inline-size: 100%;
+  }
+
+  > p {
+    margin-block-start: var(--tedi-dimensions-10);
+  }
+
+  address {
+    display: grid;
+
+    a[href] {
+      color: inherit;
+      justify-self: start;
+    }
+  }
+}

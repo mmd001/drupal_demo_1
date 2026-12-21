@@ -1,0 +1,26 @@
+{#
+/**
+ * @file
+ * Event card. The list template puts it in an <li>.
+ */
+#}
+<div class="event-card">
+  {% if datetime %}
+    <time class="event-date gap-1 tedi-text--brand" datetime="{{ datetime }}">
+      {% if time %}<span>{{ time }}</span>{% endif %}
+      {% if day %}<strong>{{ day }}</strong>{% endif %}
+    </time>
+  {% endif %}
+  <div class="event-body gap-1">
+    {% if location %}
+      <p class="event-location flex align-items-start gap-1 tedi-text--secondary"><span class="icon material-symbols material-symbols--outlined tedi-text--brand" aria-hidden="true">location_on</span><span>{{ location }}</span></p>
+    {% endif %}
+    <h3>{{ title }}</h3>
+    {% if summary %}
+      <p class="tedi-text--secondary">{{ summary }}</p>
+    {% endif %}
+  </div>
+  {% if url %}
+    <a class="text-link card-link" href="{{ url }}"{% if title %} aria-label="{{ 'Event details'|t }}: {{ title }}"{% endif %}>{{ 'Event details'|t }}<span class="icon material-symbols material-symbols--outlined" aria-hidden="true">arrow_forward</span></a>
+  {% endif %}
+</div>

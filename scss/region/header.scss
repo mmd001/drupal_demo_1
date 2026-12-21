@@ -1,0 +1,8 @@
+// Header. Blocks inside it (logo, menus, languages) are styled in block/.
+@use "header/site-header";
+@use "header/header-main";
+@use "header/header-picker";
+@use "header/header-actions";
+@use "header/nav-toggle";
+@use "header/header-nav";
+@use "header/search";

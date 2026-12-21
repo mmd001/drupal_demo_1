@@ -1,0 +1,53 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+.footer {
+  background: var(--footer-background);
+  padding-block: var(--tedi-dimensions-16) var(--tedi-dimensions-13);
+
+  --gutter: var(--tedi-dimensions-10);
+
+  @include bp.media-breakpoint-up(sm) {
+    --gutter: unset;
+  }
+
+  .brand {
+    background: var(--general-surface-primary);
+    inline-size: min(100%, 9.5625rem);
+    block-size: 2.9375rem;
+
+    img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+
+    img[src$=".png"] {
+      object-fit: contain;
+      padding-inline: var(--tedi-dimensions-03);
+    }
+  }
+
+  address {
+    display: grid;
+    justify-items: start;
+    margin-block-start: var(--tedi-dimensions-10);
+  }
+
+  a {
+    color: var(--general-text-white);
+
+    &[href]:hover {
+      color: var(--general-text-white);
+    }
+  }
+
+  :focus-visible {
+    outline-color: var(--general-text-white);
+  }
+
+  h2 {
+    font-size: var(--heading-h6-size, 1rem);
+    font-weight: var(--body-bold-weight);
+    line-height: var(--body-regular-line-height);
+  }
+}

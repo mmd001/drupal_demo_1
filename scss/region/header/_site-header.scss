@@ -1,0 +1,35 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+.site-header {
+  // Admin toolbar height, 0 for anonymous users.
+  // Gin var first: the displace one also counts Gin's second bar, which scrolls away
+  // and only gets recalculated on resize. 0px keeps calc() valid.
+  /* stylelint-disable-next-line length-zero-no-unit */
+  --admin-offset: var(
+    --gin-toolbar-y-offset,
+    var(--drupal-displace-offset-top, 0px)
+  );
+  --mobile-header-shadow: 0 1px 3px
+    var(--general-effect-colors-elevation-general-secondary);
+
+  position: sticky;
+  inset-block-start: var(--admin-offset);
+  z-index: 8;
+  background: var(--general-surface-primary);
+  box-shadow: var(--mobile-header-shadow);
+
+  @include bp.media-breakpoint-up(lg) {
+    --mobile-header-shadow: unset;
+
+    box-shadow: none;
+  }
+
+  // menu open (mobile only): header on top, page doesn't scroll
+  &:has(.nav-toggle[aria-expanded="true"]) {
+    z-index: 11;
+  }
+}
+
+body:has(.nav-toggle[aria-expanded="true"]) {
+  overflow: hidden;
+}

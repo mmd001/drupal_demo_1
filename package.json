@@ -1,0 +1,22 @@
+{
+  "name": "demo-theme",
+  "private": true,
+  "description": "Component based Drupal theme built on the TEDI design system tokens. Anonymised code sample.",
+  "scripts": {
+    "build": "npm run css",
+    "css": "sass --load-path=node_modules --quiet-deps --style=compressed --no-source-map scss:css components:components && npm run assets",
+    "assets": "node scripts/build-assets.mjs",
+    "watch": "node scripts/build-assets.mjs --watch & sass --watch --load-path=node_modules --quiet-deps scss:css components:components; wait",
+    "format": "prettier --write \"scss/**/*.scss\" \"components/**/*.scss\" && stylelint \"scss/**/*.scss\" \"components/**/*.scss\" --fix",
+    "lint": "stylelint \"scss/**/*.scss\" \"components/**/*.scss\" && prettier --check \"scss/**/*.scss\" \"components/**/*.scss\""
+  },
+  "dependencies": {
+    "@tedi-design-system/core": "^6.14.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1",
+    "sass": "^1.80.0",
+    "stylelint": "^18.1.0",
+    "stylelint-config-standard-scss": "^18.0.0"
+  }
+}

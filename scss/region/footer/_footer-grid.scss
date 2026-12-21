@@ -1,0 +1,49 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+// Footer columns
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-grid);
+
+  @include bp.media-breakpoint-up(lg) {
+    grid-template-columns: minmax(0, 27fr) repeat(2, minmax(0, 26fr)) minmax(
+        0,
+        21fr
+      );
+    gap: var(--space-grid) 0;
+  }
+
+  @media (width <= 23.99rem) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  address a {
+    text-decoration: underline;
+  }
+
+  // right column on phones
+  > :nth-child(even) {
+    // no TEDI breakpoint for 24rem
+    @media (width >= 24rem) {
+      padding-inline-start: var(--tedi-dimensions-07);
+
+      @include bp.media-breakpoint-up(sm) {
+        padding-inline-start: unset;
+      }
+    }
+  }
+
+  // line between the newsletter and the menus
+  .footer-newsletter + & {
+    border-block-start: var(--general-border-width-default) solid
+      var(--tedi-alpha-white-30);
+    margin-block-start: var(--tedi-dimensions-13);
+    padding-block-start: var(--tedi-dimensions-13);
+
+    @include bp.media-breakpoint-up(sm) {
+      margin-block-start: var(--tedi-dimensions-14);
+      padding-block-start: var(--tedi-dimensions-14);
+    }
+  }
+}

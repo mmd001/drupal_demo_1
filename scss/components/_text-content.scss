@@ -1,0 +1,25 @@
+// Lists in rich text fields (.text-content, see demo_theme_preprocess_field)
+.text-content ul {
+  padding-inline-start: 0;
+  list-style: none;
+
+  > li {
+    position: relative;
+    padding-inline-start: var(--tedi-dimensions-12);
+
+    &:not(:last-child) {
+      margin-block-end: var(--tedi-dimensions-05);
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: var(--tedi-dimensions-03);
+      inset-block-start: calc(0.5lh - var(--tedi-dimensions-05) / 2);
+      inline-size: var(--tedi-dimensions-05);
+      block-size: var(--tedi-dimensions-05);
+      border: var(--tedi-borders-02) solid var(--general-border-brand);
+      border-radius: 50%;
+    }
+  }
+}

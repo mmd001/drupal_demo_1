@@ -1,0 +1,15 @@
+{#
+/**
+ * @file
+ * Local tasks (View / Edit tabs). Same as core plus data-scroll-fade,
+ * so a long row scrolls with fading edges.
+ */
+#}
+{% if primary %}
+  <h2 class="visually-hidden">{{ 'Primary tabs'|t }}</h2>
+  <ul data-scroll-fade>{{ primary }}</ul>
+{% endif %}
+{% if secondary %}
+  <h2 class="visually-hidden">{{ 'Secondary tabs'|t }}</h2>
+  <ul data-scroll-fade>{{ secondary }}</ul>
+{% endif %}

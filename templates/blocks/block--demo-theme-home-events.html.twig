@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * Upcoming events on the front page (no block title).
+ */
+#}
+{{ attach_library('demo_theme/component-events') }}
+<section{{ attributes.addClass('section', 'events') }}>
+  <div class="wrap">
+    <div class="section-heading flex flex-wrap justify-content-between align-items-center">
+      <h2 class="text-bold" id="events-heading">{{ 'Upcoming events'|t }}</h2>
+      <span class="text-link" role="link" aria-disabled="true">{{ 'All events'|t }}<span class="icon material-symbols material-symbols--outlined" aria-hidden="true">arrow_forward</span></span>
+    </div>
+    {{ title_prefix }}{{ content }}{{ title_suffix }}
+  </div>
+</section>

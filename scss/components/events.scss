@@ -1,0 +1,44 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+// Events section (front page and service page)
+.events {
+  background: var(--general-surface-brand-quaternary);
+  padding-block: var(--tedi-dimensions-18);
+
+  @include bp.media-breakpoint-up(sm) {
+    padding-block: var(--space-section);
+  }
+
+  .section-heading {
+    margin-block-end: var(--tedi-dimensions-13);
+
+    @include bp.media-breakpoint-up(sm) {
+      margin-block-end: var(--tedi-dimensions-14);
+    }
+  }
+
+  h2 {
+    font-size: var(--tedi-dimensions-13);
+    line-height: 1.75rem;
+
+    @include bp.media-breakpoint-up(sm) {
+      line-height: var(--tedi-dimensions-14);
+    }
+
+    @include bp.media-breakpoint-up(md) {
+      font-size: var(--tedi-dimensions-14);
+      line-height: var(--heading-h2-line-height);
+    }
+  }
+
+  .text-link {
+    min-block-size: var(--body-regular-line-height);
+    color: var(--link-primary-default);
+    font-weight: 400;
+    text-decoration: underline;
+
+    .icon {
+      font-size: var(--tedi-dimensions-10);
+    }
+  }
+}

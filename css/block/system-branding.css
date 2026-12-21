@@ -1,0 +1,1 @@
+.header-main .brand{inline-size:min(100%,7.25rem)}@media(min-width: 62rem){.header-main .brand{inline-size:min(100%,15.25rem)}}.header-main .brand img{transition:opacity var(--hover-duration) ease-out}.header-main .brand:is(:hover,:focus-visible) img{opacity:.8}

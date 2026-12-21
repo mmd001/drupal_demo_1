@@ -1,0 +1,39 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Icon card
+status: stable
+description: Card with an icon on top. "goal" for the front page categories, "listing" for /services.
+props:
+  type: object
+  properties:
+    variant:
+      type: string
+      title: Variant
+      enum:
+        - goal
+        - listing
+    title:
+      type: string
+      title: Title
+    url:
+      type: string
+      title: Link URL
+    description:
+      type: string
+      title: Description
+    icon:
+      type: string
+      title: Icon
+      description: Material Symbols name, "apps" if empty.
+    id:
+      type: string
+      title: Element id
+      description: listing only. The title gets "<id>-title".
+    category:
+      type: string
+      title: Category slug
+      description: listing only, for the category filter.
+    category_label:
+      type: string
+      title: Category label
+  required:
+    - title

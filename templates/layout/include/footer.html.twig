@@ -1,0 +1,46 @@
+{#
+/**
+ * @file
+ * Footer (newsletter, contacts, menus). Included from page.html.twig.
+ */
+#}
+{{ attach_library('demo_theme/region-footer') }}
+<footer class="footer tedi-text--white" id="contact" tabindex="-1">
+  <section class="wrap footer-newsletter align-items-center" aria-labelledby="newsletter-heading">
+    <div>
+      <h2 id="newsletter-heading">{{ 'Subscribe to our newsletter'|t }}</h2>
+      <p>{{ 'Stay up to date with the latest news and events.'|t }}</p>
+    </div>
+    <div>
+      <form id="newsletter-form" novalidate>
+        <label class="block tedi-text--small tedi-text--white sr-only" for="newsletter-email">{{ 'Email address (required)'|t }}</label>
+        <div class="form-row flex align-items-end">
+          <div class="field">
+            <input id="newsletter-email" autocomplete="email" type="email" placeholder="{{ 'Your email address…'|t }}" required>
+          </div>
+          <button class="button button--primary" type="submit">{{ 'Subscribe'|t }}</button>
+        </div>
+        <p class="feedback feedback--status" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand flex align-items-center" href="{{ path('<front>') }}" aria-label="{{ 'Example Organisation – Home'|t }}">
+        <img src="{{ base_path }}{{ directory }}/images/logo.svg" width="540" height="102" alt="{{ 'Example Organisation'|t }}">
+      </a>
+      <address class="gap-2">
+        <span>1 Example Street, Example City</span>
+        <a href="tel:+15550100">+1 555 0100</a>
+        <a href="mailto:info@example.com">info@example.com</a>
+      </address>
+    </div>
+    {{ page.footer }}
+  </div>
+
+  <div class="wrap footer-bottom flex align-items-center flex-wrap justify-content-between">
+    <p class="tedi-text--small">&copy; {{ 'now'|date('Y') }} Example Organisation</p>
+    {{ page.footer_bottom }}
+  </div>
+</footer>

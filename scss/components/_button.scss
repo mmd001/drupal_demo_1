@@ -1,0 +1,132 @@
+// .text-link shares the base here
+.button,
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tedi-dimensions-05);
+  min-block-size: var(--target);
+  font-weight: var(--body-bold-weight);
+}
+
+.button {
+  padding: var(--tedi-dimensions-05) var(--tedi-dimensions-10);
+  border: var(--general-border-width-default) solid transparent;
+  border-radius: var(--button-radius-sm);
+  text-align: center;
+  text-decoration: none;
+
+  &:not([aria-disabled="true"], :disabled) {
+    transition:
+      background-color var(--hover-duration) ease-out,
+      border-color var(--hover-duration) ease-out,
+      color var(--hover-duration) ease-out;
+  }
+}
+
+.button--pill {
+  min-block-size: var(--tedi-dimensions-16);
+  padding-inline: clamp(
+    var(--tedi-dimensions-10),
+    1.6vw,
+    calc(var(--tedi-dimensions-13) - var(--general-border-width-default))
+  );
+  border-radius: var(--tedi-radius-09);
+  font-weight: 400;
+  line-height: var(--body-small-regular-line-height);
+
+  .icon {
+    font-size: var(--tedi-dimensions-10);
+  }
+}
+
+.button--primary,
+a.button--primary[href] {
+  background: var(--button-main-primary-background-default);
+  color: var(--general-text-white);
+  border-color: var(--button-main-primary-background-default);
+
+  &:hover {
+    background: var(--button-main-primary-background-hover);
+    color: var(--general-text-white);
+    border-color: var(--button-main-primary-background-hover);
+  }
+
+  &:active {
+    background: var(--button-main-primary-background-active);
+    border-color: var(--button-main-primary-background-active);
+  }
+}
+
+.button--secondary {
+  color: var(--button-main-secondary-text-default);
+  background: var(--button-main-secondary-background-default);
+  border-color: var(--button-main-secondary-border-default);
+
+  // matters when the background is see-through (e.g. on photos)
+  backdrop-filter: blur(0.5rem);
+
+  &:hover {
+    background: var(--button-main-secondary-background-hover);
+    border-color: var(--button-main-secondary-border-hover);
+  }
+
+  &:active {
+    background: var(--button-main-secondary-background-active);
+  }
+
+  &[aria-disabled="true"] {
+    background: var(--general-surface-tertiary);
+    border-color: var(--general-border-primary);
+    color: var(--general-text-secondary);
+  }
+}
+
+[aria-disabled="true"] {
+  cursor: default;
+  text-decoration: none;
+  color: var(--general-text-tertiary);
+}
+
+.button--primary[aria-disabled="true"] {
+  background: var(--button-main-disabled-general-background);
+  border-color: var(--button-main-disabled-general-border);
+  color: var(--button-main-disabled-general-text);
+}
+
+// For dark surfaces: primary turns white, secondary gets a white outline.
+// [href] is there to beat a.button--primary[href].
+.button--inverted {
+  &.button--primary,
+  &.button--primary[href] {
+    background: var(--button-main-secondary-background-default);
+    border-color: var(--button-main-secondary-background-default);
+    color: var(--button-main-secondary-text-default);
+
+    &:hover {
+      background: var(--button-main-secondary-background-hover);
+      border-color: var(--button-main-secondary-background-hover);
+      color: var(--button-main-secondary-text-default);
+    }
+
+    &:active {
+      background: var(--button-main-secondary-background-active);
+    }
+  }
+
+  &.button--secondary {
+    background: var(--button-main-secondary-inverted-background-default);
+    border-color: var(--button-main-secondary-inverted-border-default);
+    color: var(--button-main-secondary-inverted-text-default);
+
+    &:hover {
+      background: var(--button-main-secondary-inverted-background-hover);
+      border-color: var(--button-main-secondary-inverted-border-hover);
+    }
+
+    &:active {
+      background: var(--button-main-secondary-inverted-background-active);
+      border-color: var(--button-main-secondary-inverted-border-active);
+    }
+  }
+}

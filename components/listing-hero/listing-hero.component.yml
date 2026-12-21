@@ -1,0 +1,47 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Listing hero
+status: stable
+description: Blue hero with breadcrumb on inner pages (/services, service page).
+props:
+  type: object
+  properties:
+    title:
+      type: string
+      title: Title
+    summary:
+      type: string
+      title: Summary
+    image:
+      type: string
+      title: Background image URL
+    image_width:
+      type: integer
+      title: Image width
+    image_height:
+      type: integer
+      title: Image height
+    id:
+      type: string
+      title: Section id
+    crumbs:
+      type: array
+      title: Breadcrumb
+      description: Links before the current page, the title is added at the end.
+      items:
+        type: object
+        properties:
+          title:
+            type: string
+          url:
+            type: string
+    back:
+      type: object
+      title: Back link
+      description: Optional. On phones it replaces the full breadcrumb.
+      properties:
+        title:
+          type: string
+        url:
+          type: string
+  required:
+    - title

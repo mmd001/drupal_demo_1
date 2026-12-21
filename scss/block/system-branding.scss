@@ -1,0 +1,17 @@
+@use "@tedi-design-system/core/bootstrap-utility/breakpoints" as bp;
+
+.header-main .brand {
+  inline-size: min(100%, 7.25rem);
+
+  @include bp.media-breakpoint-up(lg) {
+    inline-size: min(100%, 15.25rem);
+  }
+
+  img {
+    transition: opacity var(--hover-duration) ease-out;
+  }
+
+  &:is(:hover, :focus-visible) img {
+    opacity: 0.8;
+  }
+}

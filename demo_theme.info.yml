@@ -1,0 +1,26 @@
+name: Demo Theme
+type: theme
+description: "Component based Drupal theme built on the TEDI design system tokens. Anonymised code sample."
+core_version_requirement: ^11
+base theme: stable9
+package: Demo
+logo: images/logo.svg
+regions:
+  top: 'Utility bar'
+  header: 'Header'
+  primary_menu: 'Primary menu'
+  breadcrumb: 'Breadcrumb'
+  hero: 'Hero'
+  highlighted: 'Highlighted'
+  content: 'Content'
+  sidebar: 'Sidebar'
+  home_sections: 'Home sections'
+  footer_top: 'Footer top'
+  footer: 'Footer'
+  footer_bottom: 'Footer bottom'
+
+libraries:
+  - demo_theme/global
+libraries-extend:
+  eu_cookie_compliance/eu_cookie_compliance:
+    - demo_theme/component-cookie-banner

@@ -1,0 +1,18 @@
+{#
+/**
+ * @file
+ * Popular services paragraph.
+ */
+#}
+{{ attach_library('demo_theme/paragraph-service-cards') }}
+<section class="section section--soft popular-services" id="popular-services" aria-labelledby="popular-heading">
+  <div class="wrap">
+    <div class="section-heading flex flex-wrap justify-content-between">
+      {% if paragraph.field_paragraph_heading.value %}
+        <h2 class="text-bold" id="popular-heading">{{ paragraph.field_paragraph_heading.value }}</h2>
+      {% endif %}
+      <a class="text-link" href="{{ path('view.services.page_1') }}">{{ 'Browse all services'|t }}<span class="icon material-symbols material-symbols--outlined" aria-hidden="true">arrow_forward</span></a>
+    </div>
+    {{ content.field_paragraph_services }}
+  </div>
+</section>

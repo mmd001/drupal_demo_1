@@ -1,0 +1,12 @@
+{#
+/**
+ * @file
+ * Events block rows, wrapped in .event-list
+ */
+#}
+{{ attach_library('demo_theme/views-events') }}
+<ul class="event-list" role="list">
+  {% for row in rows %}
+    <li>{{ row.content }}</li>
+  {% endfor %}
+</ul>

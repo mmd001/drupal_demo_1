@@ -1,0 +1,18 @@
+{#
+/**
+ * @file
+ * Menu blocks in the footer. Uses <section> instead of <nav>, so the footer
+ * doesn't end up with a pile of nav landmarks. Main menu has its own template.
+ */
+#}
+{% if plugin_id == 'system_menu_block:account' %}
+  {{ attach_library('demo_theme/block-account-menu') }}
+{% elseif plugin_id starts with 'system_menu_block:footer-' %}
+  {{ attach_library('demo_theme/block-footer-menu') }}
+{% endif %}
+<section{{ attributes }}>
+  {{ title_prefix }}
+  {% if label %}<h2{{ title_attributes }}>{{ label }}</h2>{% endif %}
+  {{ title_suffix }}
+  {{ content }}
+</section>

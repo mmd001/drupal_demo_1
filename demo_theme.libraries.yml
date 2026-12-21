@@ -1,0 +1,150 @@
+global:
+  css:
+    theme:
+      css/theme.css: {}
+      css/base.css: {}
+      css/components.css: {}
+  js:
+    js/demo-theme.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+region-header:
+  css:
+    theme:
+      css/region/header.css: {}
+  dependencies:
+    - demo_theme/global
+
+region-footer:
+  css:
+    theme:
+      css/region/footer.css: {}
+  dependencies:
+    - demo_theme/global
+
+paragraph-hero:
+  css:
+    theme:
+      css/paragraph/hero.css: {}
+  dependencies:
+    - demo_theme/global
+
+paragraph-goal-cards:
+  css:
+    theme:
+      css/paragraph/goal-cards.css: {}
+  dependencies:
+    - demo_theme/global
+
+paragraph-cta:
+  css:
+    theme:
+      css/paragraph/cta.css: {}
+  dependencies:
+    - demo_theme/global
+
+paragraph-service-cards:
+  css:
+    theme:
+      css/paragraph/service-cards.css: {}
+  dependencies:
+    - demo_theme/global
+
+block-home-news:
+  css:
+    theme:
+      css/block/home-news.css: {}
+  dependencies:
+    - demo_theme/global
+
+views-events:
+  css:
+    theme:
+      css/views/events.css: {}
+  dependencies:
+    - demo_theme/global
+
+views-news:
+  css:
+    theme:
+      css/views/news.css: {}
+  dependencies:
+    - demo_theme/global
+
+views-services:
+  css:
+    theme:
+      css/views/services.css: {}
+  dependencies:
+    - demo_theme/global
+    - demo_theme/paragraph-cta
+
+node-service-full:
+  css:
+    theme:
+      css/node/service-full.css: {}
+  dependencies:
+    - demo_theme/global
+
+component-events:
+  css:
+    theme:
+      css/components/events.css: {}
+  dependencies:
+    - demo_theme/global
+
+component-cookie-banner:
+  css:
+    theme:
+      css/components/cookie-banner.css: {}
+
+block-system-branding:
+  css:
+    theme:
+      css/block/system-branding.css: {}
+  dependencies:
+    - demo_theme/region-header
+
+block-language:
+  css:
+    theme:
+      css/block/language.css: {}
+  dependencies:
+    - demo_theme/region-header
+
+block-account-menu:
+  css:
+    theme:
+      css/block/account-menu.css: {}
+  dependencies:
+    - demo_theme/region-header
+
+block-main-menu:
+  css:
+    theme:
+      css/block/main-menu.css: {}
+  dependencies:
+    - demo_theme/region-header
+
+block-footer-menu:
+  css:
+    theme:
+      css/block/footer-menu.css: {}
+  dependencies:
+    - demo_theme/region-footer
+
+block-local-tasks:
+  css:
+    theme:
+      css/block/local-tasks.css: {}
+  dependencies:
+    - demo_theme/global
+
+page-homepage:
+  css:
+    theme:
+      css/page/homepage.css: {}
+  dependencies:
+    - demo_theme/global
